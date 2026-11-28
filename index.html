@@ -229,7 +229,7 @@
   .bar-row > span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .bar-row.top{color:#f5e9ff;font-weight:700}
   .bar-track{height:8px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden}
-  .bar-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#8b5cf6,#ec4899);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+  .bar-fill{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#8b5cf6,#ec4899);transition:width .9s cubic-bezier(.2,.8,.2,1)}
   .bar-row.top .bar-fill{background:linear-gradient(90deg,#c084fc,#f472b6,#fcd34d)}
   .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;justify-content:center}
 
@@ -237,19 +237,20 @@
   .deck{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 0}
   @media(min-width:540px){.deck{grid-template-columns:repeat(6,1fr);gap:11px}}
   .tcard{
-    position:relative;aspect-ratio:2/3.05;perspective:1000px;
+    position:relative;aspect-ratio:2/3.05;
     background:none;border:0;padding:0;cursor:pointer;border-radius:14px;
   }
   .tcard[disabled]{cursor:default}
-  .tcard-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .68s cubic-bezier(.25,.9,.25,1)}
-  .tcard.flipped .tcard-inner{transform:rotateY(180deg)}
-  .tcard:not(.flipped):hover .tcard-inner{transform:translateY(-5px) rotate(-1.2deg)}
+  .tcard-inner{position:absolute;inset:0;transition:transform .16s ease-in, filter .16s ease}
+  .tcard.flipping .tcard-inner{transform:scaleX(.05) translateY(-2px);filter:brightness(1.18)}
+  .tcard:not(.flipped):not(.flipping):hover .tcard-inner{transform:translateY(-5px)}
   .face{
     position:absolute;inset:0;border-radius:14px;overflow:hidden;
     display:flex;flex-direction:column;align-items:center;justify-content:center;
     text-align:center;padding:6px;
-    -webkit-backface-visibility:hidden;backface-visibility:hidden;
+    transition:opacity .13s linear;
   }
+  .tcard.flipped .face-back{opacity:0;visibility:hidden}
   .face-back{
     background:
       repeating-linear-gradient(45deg, rgba(255,255,255,.045) 0 2px, transparent 2px 7px),
@@ -260,11 +261,13 @@
   .face-back .rune{font-size:clamp(18px,5vw,26px);color:#d8b4fe;opacity:.9;text-shadow:0 0 16px rgba(168,85,247,.9)}
   .face-back .deck-label{font-size:8.5px;letter-spacing:.18em;color:#a78bfa;margin-top:6px;font-weight:700}
   .face-front{
-    transform:rotateY(180deg);
+    opacity:0;visibility:hidden;
     background:linear-gradient(165deg,#472468,#1b1030 72%);
     border:1px solid rgba(240,171,252,.55);
     box-shadow:inset 0 0 30px rgba(236,72,153,.18), 0 14px 30px -18px #000;
   }
+  .tcard.flipped .face-front{opacity:1;visibility:visible;animation:revealCard .32s cubic-bezier(.2,.9,.3,1) both}
+  @keyframes revealCard{from{transform:scale(.92)}to{transform:scale(1)}}
   .face-front .sym{font-size:clamp(20px,6.2vw,30px);filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
   .face-front .nm{font-size:10.5px;font-weight:800;margin-top:7px;line-height:1.25;color:#fff;letter-spacing:-.02em}
   .face-front .pos-tag{
@@ -499,7 +502,7 @@
         <p class="lede">반복되는 확인·알림·구매를 루틴으로 묶어두고, 시간이 되면 알아서 알려드려요. 아래는 지금 돌고 있는 루틴 목록이에요.</p>
         <div class="stat-row">
           <span class="chip">🔄 정기 루틴 7개</span>
-          <span class="chip">📌 예약된 1회성 4개</span>
+          <span class="chip">📌 예약된 1회성 3개</span>
         </div>
       </div>
 
@@ -1242,7 +1245,7 @@ function renderDeck(){
   const deck = $('#deck');
   deck.innerHTML = tarotState.deck.map(function(item, i){
     return '<button class="tcard" type="button" data-i="' + i + '" aria-label="카드 ' + (i + 1) + ' 뒤집기">' +
-      '<span class="tcard-inner">' +
+      '<span class="tcard-inner" aria-hidden="true">' +
         '<span class="face face-back"><span class="rune">✦</span><span class="deck-label">TAROT</span></span>' +
         '<span class="face face-front">' +
           '<span class="pos-tag" data-pos></span>' +
@@ -1258,11 +1261,11 @@ function renderDeck(){
 }
 
 function pickCard(i, btn){
-  if (tarotState.done || btn.classList.contains('flipped')) return;
+  if (tarotState.done || btn.classList.contains('flipped') || btn.classList.contains('flipping')) return;
   const posIndex = tarotState.picked.length;
   const item = tarotState.deck[i];
   const pos = POSITIONS[posIndex];
-  btn.classList.add('flipped');
+  btn.classList.add('flipping');
   btn.setAttribute('aria-label', pos.label + ' 자리 · ' + item.card.n + (item.rev ? ' 역방향' : ''));
   const posTag = btn.querySelector('[data-pos]');
   if (posTag) posTag.textContent = pos.label;
@@ -1274,10 +1277,14 @@ function pickCard(i, btn){
     tarotState.done = true;
     $('#btnTarotReset').disabled = false;
     $('#deckHint').textContent = '세 장이 모두 나왔어요. 아래에서 해석을 확인하세요.';
-    renderReading();
   } else {
     $('#deckHint').textContent = (3 - tarotState.picked.length) + '장 더 골라 주세요.';
   }
+  setTimeout(function(){
+    btn.classList.remove('flipping');
+    btn.classList.add('flipped');
+    if (tarotState.done) renderReading();
+  }, 155);
 }
 
 function renderReading(){
