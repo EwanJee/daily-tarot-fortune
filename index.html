@@ -142,6 +142,42 @@
     padding:5px 10px;border-radius:999px;
   }
 
+  /* ---------- test picker ---------- */
+  .picker-label{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    margin:16px 0 8px;font-size:11px;font-weight:800;letter-spacing:.08em;
+    color:#b9a9dd;text-transform:uppercase;
+  }
+  .picker-label span{font-weight:700;letter-spacing:.02em;text-transform:none;color:#8d84a8;font-size:11px}
+  .test-picker{
+    display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    scroll-snap-type:x proximity;
+  }
+  .test-picker::-webkit-scrollbar{display:none}
+  .test-pick{
+    flex:0 0 auto;scroll-snap-align:start;
+    appearance:none;cursor:pointer;font-family:inherit;
+    font-size:12.8px;font-weight:750;letter-spacing:-.02em;
+    color:#d6ccef;background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.09);
+    padding:9px 13px;border-radius:999px;white-space:nowrap;
+    transition:background .2s ease,border-color .2s ease,color .2s ease,transform .15s ease;
+  }
+  .test-pick:hover{background:rgba(168,85,247,.16);border-color:rgba(168,85,247,.45);color:#f3e8ff}
+  .test-pick:active{transform:translateY(1px)}
+  .test-pick[aria-current="true"]{
+    color:#fff;border-color:transparent;
+    background:linear-gradient(135deg,#7c3aed,#d8368f);
+    box-shadow:0 8px 20px -14px rgba(216,54,143,.95);
+  }
+  .test-pick:focus-visible{outline:2px solid #d8b4fe;outline-offset:2px}
+  .test-pick .new{
+    margin-left:5px;font-size:9px;font-weight:900;letter-spacing:.04em;
+    color:#fcd34d;vertical-align:1px;
+  }
+  .test-pick[aria-current="true"] .new{color:#fff}
+
   /* ---------- buttons ---------- */
   .btn{
     appearance:none;border:0;font-family:inherit;cursor:pointer;
@@ -438,6 +474,9 @@
           <span class="chip" id="testCountChip">매일 새 테스트</span>
         </div>
       </div>
+
+      <p class="picker-label">테스트 고르기 <span id="pickerCount"></span></p>
+      <div class="test-picker" id="testPicker" role="group" aria-label="테스트 고르기"></div>
 
       <div class="progress" aria-hidden="true"><div class="progress-bar" id="testProgress"></div></div>
 
@@ -939,6 +978,104 @@ const TESTS = [
       strengths:['자기주도성','집중력','독창성'],
       tip:'오늘 진행 상황을 한 줄만 공유해보세요. 알려주는 것만으로도 신뢰가 커져요.' }
   ]
+},
+{
+  id:'dev', heading:'개발자 성향 테스트', theme:'개발', isNew:true,
+  sub:'코드를 짜는 방식에도 성격이 숨어 있어요. 5문항으로 나의 개발 스타일을 찾아봐요.',
+  questions:[
+    { q:'새 프로젝트를 받으면 가장 먼저 하는 일은?', options:[
+      {t:'폴더 구조와 인터페이스부터 그려본다', type:0},
+      {t:'일단 화면 하나라도 띄워본다', type:1},
+      {t:'비슷한 코드의 함정을 먼저 찾아본다', type:2},
+      {t:'반복될 작업을 스크립트로 만들 생각부터 한다', type:3} ]},
+    { q:'버그를 만났을 때 나는?', options:[
+      {t:'로그를 차곡차곡 심어 원인을 좁힌다', type:2},
+      {t:'일단 고치고 이유는 나중에 본다', type:1},
+      {t:'재현 조건을 정리해 구조 문제인지 본다', type:0},
+      {t:'같은 버그가 다시 안 나게 검사를 넣는다', type:3} ]},
+    { q:'시간이 조금 남는다면?', options:[
+      {t:'리팩터링으로 구조를 다듬는다', type:0},
+      {t:'새 기능을 하나 더 붙여본다', type:1},
+      {t:'테스트 케이스를 늘려둔다', type:2},
+      {t:'배포와 알림을 자동으로 돌려둔다', type:3} ]},
+    { q:'코드 리뷰에서 가장 먼저 보는 건?', options:[
+      {t:'전체 구조와 의존성 방향', type:0},
+      {t:'일단 돌아가는지, 빠른지', type:1},
+      {t:'예외 처리와 엣지 케이스', type:2},
+      {t:'반복되는 코드, 자동화할 수 있는 부분', type:3} ]},
+    { q:'가장 뿌듯한 순간은?', options:[
+      {t:'오래 안 고쳐도 되는 구조를 만들었을 때', type:0},
+      {t:'오늘 만든 걸 바로 배포했을 때', type:1},
+      {t:'원인 모를 버그를 잡아냈을 때', type:2},
+      {t:'손 대지 않아도 잘 돌아갈 때', type:3} ]}
+  ],
+  results:[
+    { emoji:'🏛️', name:'아키텍처 장인', tagline:'쓰기 전에 구조부터 그리는 설계자',
+      desc:'코드를 쓰기 전에 큰 그림을 그리는 타입이에요. 지금의 편함보다 6개월 뒤의 나를 생각해서 폴더와 경계를 정하죠. 덕분에 프로젝트가 커져도 쉽게 무너지지 않지만, 설계에 오래 머물러 첫 결과물이 늦어질 때가 있어요.',
+      strengths:['설계력','일관성','확장성'],
+      tip:'오늘은 설계도를 30%만 그려두고 동작하는 조각을 하나 붙여보세요. 손으로 만지면 설계가 더 선명해져요.' },
+    { emoji:'⚡', name:'속도광 메이커', tagline:'일단 돌아가게, 그리고 빠르게',
+      desc:'완벽한 계획보다 첫 화면이 빨리 뜨는 걸 좋아해요. 작게 만들고 바로 확인하면서 방향을 잡는 방식이라 아이디어가 결과물이 되는 속도가 빠릅니다. 다만 급하게 지나온 부분이 나중에 부메랑으로 돌아올 때가 있어요.',
+      strengths:['실행력','속도','적응력'],
+      tip:'오늘 급하게 넘긴 부분 하나를 TODO로 남겨두세요. 속도를 지키면서 빚도 관리하는 방법이에요.' },
+    { emoji:'🔍', name:'디버깅 탐정', tagline:'원인을 끝까지 파고드는 사람',
+      desc:'에러 메시지 앞에서 오히려 집중력이 올라가는 타입이에요. 추측보다 증거를 믿고, 재현 조건을 좁혀가며 진짜 원인을 찾아냅니다. 팀에 없으면 큰일 나는 존재지만, 사소한 문제에도 깊이 들어가 시간을 쓰기도 해요.',
+      strengths:['분석력','집요함','정확성'],
+      tip:'오늘은 "지금 꼭 고칠 문제인가"를 먼저 물어보세요. 탐정에게도 우선순위가 필요해요.' },
+    { emoji:'🤖', name:'자동화 덕후', tagline:'두 번 반복하면 스크립트부터 쓰는 사람',
+      desc:'같은 일을 두 번 하면 손이 근질거려요. 반복을 발견하면 도구로 바꿔버리는 감각이 있어서, 당장은 느려 보여도 시간이 지날수록 압도적으로 빨라집니다. 다만 자동화에 빠져 정작 할 일이 밀리기도 하죠.',
+      strengths:['효율','도구 활용','꾸준함'],
+      tip:'오늘 자동화할 일 하나만 골라 10분 안에 끝내보세요. 완벽한 스크립트보다 매일 도는 한 줄이 이겨요.' }
+  ]
+},
+{
+  id:'burnout', heading:'직장인 퇴사지수 테스트', theme:'직장', isNew:true,
+  sub:'요즘 회사에서 나는 몇 점일까요? 솔직하게 골라보면 퇴사지수와 마음의 신호가 보여요.',
+  questions:[
+    { q:'월요일 아침, 출근길에 드는 생각은?', options:[
+      {t:'이번 주도 무난히 갈 수 있겠다', type:0},
+      {t:'이번 주는 최소한만 하고 버티자', type:1},
+      {t:'이직 공고나 다시 봐야겠다', type:2},
+      {t:'지금 사직서를 쓰면 언제 퇴근할 수 있지', type:3} ]},
+    { q:'회사 단체 채팅방 알림이 울리면?', options:[
+      {t:'필요한 것만 확인하고 답한다', type:0},
+      {t:'읽고 나중에 답한다, 급한 건 아니다', type:1},
+      {t:'알림을 꺼두고 하루에 한 번만 본다', type:2},
+      {t:'울릴 때마다 심장이 철렁한다', type:3} ]},
+    { q:'야근을 하게 됐다?', options:[
+      {t:'가끔 있는 일, 다음 날 보충한다', type:0},
+      {t:'최대한 빨리 끝내고 최소한만 한다', type:1},
+      {t:'이 회사를 계속 다녀야 하나 싶다', type:2},
+      {t:'그 자리에서 이력서 파일을 연다', type:3} ]},
+    { q:'회식 자리에서 나는?', options:[
+      {t:'적당히 즐기고 적당히 빠진다', type:0},
+      {t:'음식만 잘 먹고 조용히 있다 온다', type:1},
+      {t:'중간에 조용히 사라진다', type:2},
+      {t:'초대받으면 갈 이유를 먼저 생각한다', type:3} ]},
+    { q:'요즘 가장 자주 하는 생각은?', options:[
+      {t:'이 정도면 괜찮은 회사다', type:0},
+      {t:'월급만 들어오면 된다', type:1},
+      {t:'이직 준비를 슬슬 시작해야 하나', type:2},
+      {t:'오늘 그만두면 뭐부터 하지', type:3} ]}
+  ],
+  results:[
+    { emoji:'😌', name:'평온한 프로 직장인', tagline:'퇴사지수 20% · 일과 나 사이의 거리가 건강한 사람',
+      desc:'회사를 삶의 전부로 두지도, 그렇다고 완전히 놓지도 않는 균형형이에요. 할 일은 하되 감정은 잘 분리하고, 퇴근 뒤의 나를 잘 챙깁니다. 지금의 리듬이 꽤 건강해요.',
+      strengths:['경계 설정','안정감','지속력'],
+      tip:'지금의 리듬을 기록해두세요. 힘든 시기가 왔을 때 돌아갈 기준이 되어줘요.' },
+    { emoji:'🦥', name:'월급루팡 꿈나무', tagline:'퇴사지수 45% · 최소 노력으로 최대 평화를 꿈꾸는 사람',
+      desc:'일이 싫다기보다 일에 쓰는 감정을 아끼고 싶은 단계예요. 시키는 건 하되 굳이 더 하지 않고, 월급날만 기다립니다. 이건 게으름이라기보다 에너지를 지키는 방식에 가까워요.',
+      strengths:['효율적 집중','평정심','선 긋기'],
+      tip:'오늘 업무 중 하나만 예전처럼 재미있게 해보세요. 흥미가 돌아오면 루팡 모드도 자연히 풀려요.' },
+    { emoji:'🤫', name:'조용한 사직 준비생', tagline:'퇴사지수 70% · 겉으론 다니고 속으론 정리 중인 사람',
+      desc:'회의에서도 조용하고, 새 프로젝트 제안에도 크게 반응하지 않아요. 마음 한쪽에서는 이미 이직 사이트를 켜둔 상태죠. 번아웃 신호일 수도, 더 나은 방향을 찾는 중일 수도 있어요.',
+      strengths:['냉정한 판단','자기 인식','준비성'],
+      tip:'오늘 이직 공고를 3개만 저장해보세요. 막연한 불안이 구체적인 선택지가 되면 마음이 조금 가벼워져요.' },
+    { emoji:'🚪', name:'당장 퇴사각', tagline:'퇴사지수 95% · 사직서를 장바구니에 담아둔 사람',
+      desc:'메일 알림에도 한숨이 나오고, 회사 근처만 가도 기운이 빠집니다. 지금은 감정이 앞서 있을 때라 오늘 결정하기보다 한 걸음 쉬어가는 게 좋아요. 퇴사는 도망이 아니라 다음을 위한 선택이어야 하니까요.',
+      strengths:['솔직함','결단력','자기 보호'],
+      tip:'오늘은 퇴사 대신 세 가지만 적어보세요. 그만두고 싶은 이유, 남으면 바뀔 수 있는 것, 다음에 원하는 것. 적고 나면 결정이 훨씬 차분해져요.' }
+  ]
 }
 ];
 
@@ -954,6 +1091,31 @@ function renderTestIntro(){
   $('#testHeading').textContent = t.heading;
   $('#testSub').textContent = t.sub;
   $('#testCountChip').textContent = '전체 ' + TESTS.length + '가지 테스트';
+  const other = $('#btnOtherTest');
+  if (other){
+    const next = TESTS[(quizState.ti + 1) % TESTS.length];
+    other.textContent = '다음 테스트 · ' + next.heading;
+  }
+}
+
+function renderTestPicker(){
+  const box = $('#testPicker');
+  if (!box) return;
+  box.innerHTML = TESTS.map(function(t, i){
+    return '<button class="test-pick" type="button" data-ti="' + i + '"' +
+      (i === quizState.ti ? ' aria-current="true"' : '') + '>' +
+      esc(t.theme) + (t.isNew ? '<span class="new">NEW</span>' : '') + '</button>';
+  }).join('');
+  const count = $('#pickerCount');
+  if (count) count.textContent = '총 ' + TESTS.length + '가지';
+  $$('#testPicker .test-pick').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      const ti = Number(btn.getAttribute('data-ti'));
+      if (ti === quizState.ti && !quizState.done) return;
+      startTest(ti);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
 }
 
 function startTest(ti){
@@ -966,6 +1128,7 @@ function startTest(ti){
   $('#testResult').innerHTML = '';
   $('#testFoot').hidden = false;
   renderTestIntro();
+  renderTestPicker();
   renderQuestion();
 }
 
@@ -1028,6 +1191,7 @@ function answerQuestion(idx){
 
 function renderResult(){
   const t = currentTest();
+  quizState.done = true;
   const scores = quizState.scores;
   let max = 0;
   for (let i = 1; i < scores.length; i++) if (scores[i] > scores[max]) max = i;
