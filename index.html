@@ -1,0 +1,1519 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08050f">
+<title>오늘의 카드 — 심리테스트 · 타로 · 운세</title>
+<meta name="description" content="매일 바뀌는 심리테스트, 타로 카드 뽑기, 생년월일로 보는 오늘의 운세를 한 페이지에서. 가볍게 즐기는 오늘의 리딩.">
+<meta property="og:title" content="오늘의 카드 — 심리테스트 · 타로 · 운세">
+<meta property="og:description" content="오늘의 심리테스트, 타로 세 장, 그리고 오늘의 운세. 하루 한 번, 가볍게.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%94%AE%3C/text%3E%3C/svg%3E">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  :root{
+    --bg:#08050f;
+    --panel:rgba(34,22,58,.62);
+    --panel-2:rgba(17,11,30,.82);
+    --stroke:rgba(167,139,250,.16);
+    --stroke-soft:rgba(255,255,255,.07);
+    --text:#f4f0ff;
+    --muted:#a79dc4;
+    --accent:#a855f7;
+    --accent-2:#ec4899;
+    --gold:#fbbf24;
+    --radius:22px;
+    color-scheme:dark;
+  }
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    min-height:100dvh;
+    font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(1100px 620px at 18% -8%, rgba(124,58,237,.30), transparent 62%),
+      radial-gradient(900px 560px at 92% 4%, rgba(219,39,119,.18), transparent 60%),
+      radial-gradient(800px 700px at 50% 110%, rgba(59,130,246,.10), transparent 65%),
+      var(--bg);
+    background-attachment:fixed;
+    -webkit-font-smoothing:antialiased;
+    padding:0 0 calc(36px + env(safe-area-inset-bottom));
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:
+      radial-gradient(1.4px 1.4px at 12% 18%, rgba(255,255,255,.55), transparent 60%),
+      radial-gradient(1.2px 1.2px at 78% 12%, rgba(255,255,255,.45), transparent 60%),
+      radial-gradient(1.6px 1.6px at 42% 38%, rgba(255,255,255,.35), transparent 60%),
+      radial-gradient(1.2px 1.2px at 88% 56%, rgba(255,255,255,.40), transparent 60%),
+      radial-gradient(1.5px 1.5px at 22% 74%, rgba(255,255,255,.30), transparent 60%),
+      radial-gradient(1.2px 1.2px at 64% 88%, rgba(255,255,255,.35), transparent 60%),
+      radial-gradient(1.3px 1.3px at 8% 52%, rgba(255,255,255,.28), transparent 60%);
+    background-size:520px 520px, 640px 640px, 700px 700px, 600px 600px, 760px 760px, 680px 680px, 580px 580px;
+    opacity:.55;
+    animation:twinkle 9s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle{from{opacity:.35}to{opacity:.7}}
+  .wrap{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:0 18px}
+
+  /* ---------- header ---------- */
+  .site-head{padding:30px 0 6px}
+  .brand{display:flex;align-items:center;gap:13px}
+  .brand-mark{
+    width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;font-size:26px;
+    border-radius:18px;
+    background:linear-gradient(150deg,rgba(168,85,247,.34),rgba(236,72,153,.18));
+    border:1px solid rgba(216,180,254,.30);
+    box-shadow:0 10px 30px -14px rgba(168,85,247,.9), inset 0 1px 0 rgba(255,255,255,.14);
+  }
+  h1{font-size:clamp(20px,5.4vw,25px);margin:0;letter-spacing:-.03em;font-weight:800}
+  h1 .thin{font-weight:500;color:#cbb9f5}
+  .date-line{margin:3px 0 0;font-size:12.5px;color:var(--muted);letter-spacing:-.01em}
+
+  /* ---------- tabs ---------- */
+  .tabs{
+    position:sticky;top:10px;z-index:30;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:2px;
+    margin:18px 0 18px;padding:5px;
+    border-radius:999px;
+    background:rgba(13,8,24,.78);
+    border:1px solid var(--stroke);
+    backdrop-filter:blur(16px) saturate(140%);
+    -webkit-backdrop-filter:blur(16px) saturate(140%);
+    box-shadow:0 12px 34px -22px #000;
+  }
+  .tab{
+    appearance:none;border:0;background:none;cursor:pointer;
+    font-family:inherit;font-size:13px;font-weight:700;letter-spacing:-.02em;
+    color:var(--muted);padding:11px 4px;border-radius:999px;
+    transition:color .25s ease, background .25s ease, transform .2s ease;
+    white-space:nowrap;
+  }
+  .tab:hover{color:#e9e2ff}
+  .tab[aria-selected="true"]{
+    color:#fff;
+    background:linear-gradient(135deg,#7c3aed,#d8368f);
+    box-shadow:0 8px 22px -12px rgba(216,54,143,.95), inset 0 1px 0 rgba(255,255,255,.22);
+  }
+  .tab:focus-visible{outline:2px solid #d8b4fe;outline-offset:2px}
+
+  /* ---------- panels & cards ---------- */
+  .panel{display:none}
+  .panel.is-active{display:block;animation:panelIn .42s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes panelIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+  .card{
+    position:relative;
+    background:linear-gradient(162deg, rgba(45,29,74,.62), rgba(16,10,29,.88));
+    border:1px solid var(--stroke);
+    border-radius:var(--radius);
+    padding:20px;
+    box-shadow:0 26px 50px -34px #000, inset 0 1px 0 rgba(255,255,255,.05);
+  }
+  .card + .card{margin-top:13px}
+  .card.glow::after{
+    content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;
+    background:linear-gradient(140deg,rgba(168,85,247,.35),transparent 38%,transparent 62%,rgba(236,72,153,.28));
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor; mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite:exclude; padding:1px;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+    color:#e9d5ff;
+    background:rgba(168,85,247,.16);
+    border:1px solid rgba(216,180,254,.24);
+    padding:5px 10px;border-radius:999px;
+  }
+  h2{font-size:clamp(19px,4.8vw,23px);margin:12px 0 6px;letter-spacing:-.03em;line-height:1.32;font-weight:800}
+  h3{font-size:15.5px;margin:0 0 8px;letter-spacing:-.02em}
+  .muted{color:var(--muted)}
+  .lede{font-size:14px;line-height:1.65;color:#c9c0e4;margin:0}
+  .meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chip{
+    font-size:11.5px;font-weight:600;color:#d6ccef;
+    background:rgba(255,255,255,.055);
+    border:1px solid var(--stroke-soft);
+    padding:5px 10px;border-radius:999px;
+  }
+
+  /* ---------- buttons ---------- */
+  .btn{
+    appearance:none;border:0;font-family:inherit;cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:13px 18px;border-radius:15px;
+    font-size:14.5px;font-weight:750;letter-spacing:-.02em;
+    transition:transform .18s ease, filter .2s ease, background .2s ease, border-color .2s ease;
+  }
+  .btn:active{transform:translateY(1px) scale(.995)}
+  .btn-primary{
+    color:#fff;
+    background:linear-gradient(135deg,#7c3aed,#db2777);
+    box-shadow:0 14px 30px -16px rgba(219,39,119,.85), inset 0 1px 0 rgba(255,255,255,.2);
+  }
+  .btn-primary:hover{filter:brightness(1.07)}
+  .btn-ghost{
+    color:#eae3ff;
+    background:rgba(255,255,255,.055);
+    border:1px solid rgba(255,255,255,.11);
+  }
+  .btn-ghost:hover{background:rgba(255,255,255,.09)}
+  .btn:focus-visible,.option:focus-visible,.tcard:focus-visible{outline:2px solid #d8b4fe;outline-offset:3px}
+  .btn[disabled]{opacity:.42;cursor:not-allowed}
+  .btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .btn-row .btn{flex:1 1 auto;min-width:132px}
+
+  /* ---------- quiz ---------- */
+  .progress{height:6px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden;margin:16px 0 18px}
+  .progress-bar{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#8b5cf6,#ec4899,#f0abfc);transition:width .4s cubic-bezier(.2,.8,.2,1)}
+  .q-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+  .q-index{font-size:12px;font-weight:800;letter-spacing:.08em;color:#d8b4fe}
+  .q-text{font-size:clamp(17px,4.4vw,19.5px);font-weight:750;line-height:1.45;letter-spacing:-.025em;margin:0 0 16px}
+  .options{display:grid;gap:9px}
+  .option{
+    display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;
+    padding:14px 15px;border-radius:16px;
+    background:rgba(255,255,255,.032);
+    border:1px solid rgba(255,255,255,.075);
+    color:var(--text);font-family:inherit;font-size:14.6px;line-height:1.5;letter-spacing:-.015em;
+    cursor:pointer;
+    transition:background .2s ease, border-color .2s ease, transform .2s ease;
+  }
+  .option:hover{background:rgba(168,85,247,.14);border-color:rgba(168,85,247,.5);transform:translateY(-1px)}
+  .option.picked{background:rgba(168,85,247,.22);border-color:rgba(216,180,254,.65)}
+  .option .key{
+    flex:0 0 24px;height:24px;border-radius:8px;display:grid;place-items:center;
+    font-size:11.5px;font-weight:800;color:#e9d5ff;
+    background:rgba(168,85,247,.2);border:1px solid rgba(216,180,254,.24);
+    margin-top:1px;
+  }
+  .q-nav{display:flex;align-items:center;justify-content:space-between;margin-top:16px;gap:10px;min-height:20px}
+  .link-btn{
+    appearance:none;border:0;background:none;padding:4px 2px;cursor:pointer;
+    font-family:inherit;font-size:13px;font-weight:650;color:var(--muted);
+    border-bottom:1px dashed rgba(167,139,250,.4);
+  }
+  .link-btn:hover{color:#e9d5ff}
+
+  .result-hero{text-align:center;padding:8px 2px 4px}
+  .result-emoji{
+    font-size:52px;line-height:1;display:block;margin-bottom:12px;
+    filter:drop-shadow(0 8px 24px rgba(168,85,247,.55));
+    animation:pop .55s cubic-bezier(.2,1.2,.3,1) both;
+  }
+  @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+  .result-name{
+    font-size:clamp(21px,5.6vw,26px);font-weight:850;letter-spacing:-.035em;margin:0 0 6px;
+    background:linear-gradient(120deg,#fff,#f0abfc 55%,#c4b5fd);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .result-tag{font-size:13.5px;color:#c9bceb;margin:0}
+  .result-body{
+    margin:18px 0 0;padding:16px;border-radius:16px;
+    background:rgba(255,255,255,.035);border:1px solid var(--stroke-soft);
+    font-size:14.4px;line-height:1.72;color:#ded6f4;
+  }
+  .quote{
+    margin-top:12px;padding:13px 15px;border-radius:14px;
+    border-left:3px solid rgba(240,171,252,.8);
+    background:linear-gradient(90deg,rgba(236,72,153,.14),transparent);
+    font-size:13.8px;line-height:1.6;color:#f5e8ff;
+  }
+  .bars{display:grid;gap:9px;margin-top:16px}
+  .bar-row{display:grid;grid-template-columns:101px 1fr 34px;gap:9px;align-items:center;font-size:11.5px;color:var(--muted);letter-spacing:-.02em}
+  .bar-row > span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar-row.top{color:#f5e9ff;font-weight:700}
+  .bar-track{height:8px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden}
+  .bar-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#8b5cf6,#ec4899);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+  .bar-row.top .bar-fill{background:linear-gradient(90deg,#c084fc,#f472b6,#fcd34d)}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;justify-content:center}
+
+  /* ---------- tarot ---------- */
+  .deck{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 0}
+  @media(min-width:540px){.deck{grid-template-columns:repeat(6,1fr);gap:11px}}
+  .tcard{
+    position:relative;aspect-ratio:2/3.05;perspective:1000px;
+    background:none;border:0;padding:0;cursor:pointer;border-radius:14px;
+  }
+  .tcard[disabled]{cursor:default}
+  .tcard-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .68s cubic-bezier(.25,.9,.25,1)}
+  .tcard.flipped .tcard-inner{transform:rotateY(180deg)}
+  .tcard:not(.flipped):hover .tcard-inner{transform:translateY(-5px) rotate(-1.2deg)}
+  .face{
+    position:absolute;inset:0;border-radius:14px;overflow:hidden;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:6px;
+    -webkit-backface-visibility:hidden;backface-visibility:hidden;
+  }
+  .face-back{
+    background:
+      repeating-linear-gradient(45deg, rgba(255,255,255,.045) 0 2px, transparent 2px 7px),
+      linear-gradient(155deg,#2c1a4d,#140c25 70%);
+    border:1px solid rgba(167,139,250,.38);
+    box-shadow:inset 0 0 26px rgba(124,58,237,.28), 0 12px 24px -18px #000;
+  }
+  .face-back .rune{font-size:clamp(18px,5vw,26px);color:#d8b4fe;opacity:.9;text-shadow:0 0 16px rgba(168,85,247,.9)}
+  .face-back .deck-label{font-size:8.5px;letter-spacing:.18em;color:#a78bfa;margin-top:6px;font-weight:700}
+  .face-front{
+    transform:rotateY(180deg);
+    background:linear-gradient(165deg,#472468,#1b1030 72%);
+    border:1px solid rgba(240,171,252,.55);
+    box-shadow:inset 0 0 30px rgba(236,72,153,.18), 0 14px 30px -18px #000;
+  }
+  .face-front .sym{font-size:clamp(20px,6.2vw,30px);filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
+  .face-front .nm{font-size:10.5px;font-weight:800;margin-top:7px;line-height:1.25;color:#fff;letter-spacing:-.02em}
+  .face-front .pos-tag{
+    position:absolute;top:6px;left:50%;transform:translateX(-50%);
+    font-size:8.5px;font-weight:800;letter-spacing:.02em;white-space:nowrap;
+    padding:2px 7px;border-radius:999px;
+    background:linear-gradient(135deg,#db2777,#a855f7);color:#fff;
+  }
+  .face-front .rev-tag{
+    margin-top:5px;font-size:8.5px;font-weight:800;color:#fca5a5;letter-spacing:.02em;
+  }
+  .deck-hint{font-size:12.5px;color:var(--muted);text-align:center;margin:14px 0 0}
+
+  .read{margin-top:14px;padding:15px 16px;border-radius:16px;background:rgba(255,255,255,.032);border:1px solid var(--stroke-soft);animation:panelIn .5s ease both}
+  .read-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px}
+  .read-pos{font-size:10.5px;font-weight:800;letter-spacing:.07em;color:#f9a8d4;text-transform:uppercase}
+  .read-name{font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+  .badge{font-size:10px;font-weight:800;padding:3px 7px;border-radius:6px;letter-spacing:.02em}
+  .badge.up{background:rgba(52,211,153,.16);color:#6ee7b7;border:1px solid rgba(52,211,153,.3)}
+  .badge.rev{background:rgba(248,113,113,.14);color:#fca5a5;border:1px solid rgba(248,113,113,.28)}
+  .read p{margin:0;font-size:13.8px;line-height:1.65;color:#d7cfee}
+  .read .kw{margin-top:9px;display:flex;gap:6px;flex-wrap:wrap}
+  .advice-card{
+    margin-top:14px;padding:17px;border-radius:18px;
+    background:linear-gradient(145deg,rgba(236,72,153,.16),rgba(124,58,237,.14));
+    border:1px solid rgba(240,171,252,.3);
+    animation:panelIn .6s ease both;
+  }
+  .advice-card .eyebrow{background:rgba(255,255,255,.1)}
+  .advice-card p{margin:9px 0 0;font-size:14.4px;line-height:1.7;color:#f6eaff}
+  .spread-title{font-size:12px;letter-spacing:.1em;font-weight:800;color:#c4b5fd;text-transform:uppercase;margin:20px 0 0}
+
+  /* ---------- fate ---------- */
+  .field-label{display:block;font-size:12.5px;font-weight:700;color:#c9bceb;margin:0 0 7px;letter-spacing:-.01em}
+  .input-date{
+    width:100%;appearance:none;-webkit-appearance:none;
+    padding:14px 15px;border-radius:15px;
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);
+    color:#fff;font-family:inherit;font-size:16px;font-weight:600;letter-spacing:.01em;
+    min-height:52px;
+  }
+  .input-date:focus{outline:2px solid rgba(216,180,254,.7);outline-offset:2px;border-color:transparent}
+  .input-date::-webkit-calendar-picker-indicator{filter:invert(.8);opacity:.75;cursor:pointer}
+  .form-note{font-size:11.5px;color:#8d84a8;margin:9px 0 0;line-height:1.5}
+  .error-msg{font-size:12.5px;color:#fca5a5;margin:8px 0 0;min-height:0}
+
+  .id-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+  .id-badge{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:8px 12px;border-radius:12px;font-size:12.5px;font-weight:700;
+    background:rgba(255,255,255,.05);border:1px solid var(--stroke-soft);color:#e4dcf7;
+  }
+  .id-badge b{font-weight:800;color:#f0abfc}
+  .dial-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-top:18px}
+  @media(min-width:460px){.dial-grid{grid-template-columns:repeat(4,1fr)}}
+  .dial-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;padding:13px 6px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid var(--stroke-soft)}
+  .dial{
+    width:76px;height:76px;border-radius:50%;display:grid;place-items:center;position:relative;
+    background:conic-gradient(from -90deg,#a855f7 calc(var(--v,60) * 1%),rgba(255,255,255,.075) 0);
+    transition:background .8s ease;
+  }
+  .dial::before{content:"";position:absolute;inset:7px;border-radius:50%;background:#150e26;border:1px solid rgba(255,255,255,.05)}
+  .dial span{position:relative;font-size:19px;font-weight:850;letter-spacing:-.04em;color:#fff}
+  .dial-label{font-size:11.5px;font-weight:700;color:#bdb2d8;letter-spacing:-.01em}
+  .lucky-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:14px}
+  .lucky{
+    display:flex;align-items:flex-start;gap:10px;padding:12px 13px;border-radius:14px;
+    background:rgba(255,255,255,.033);border:1px solid var(--stroke-soft);
+  }
+  .lucky .ic{font-size:17px;line-height:1.2}
+  .lucky .k{font-size:10.5px;letter-spacing:.05em;color:#9a90b8;font-weight:700}
+  .lucky .v{font-size:13.2px;font-weight:750;color:#f2ecff;margin-top:1px;letter-spacing:-.01em;line-height:1.35}
+  .fortune-line{
+    margin-top:16px;padding:16px;border-radius:16px;
+    background:linear-gradient(135deg,rgba(168,85,247,.15),rgba(236,72,153,.1));
+    border:1px solid rgba(216,180,254,.22);
+    font-size:14.2px;line-height:1.7;color:#f0e8ff;
+  }
+  .empty{margin-top:16px;padding:26px 16px;text-align:center;border-radius:16px;border:1px dashed rgba(167,139,250,.28);color:#9c92b8;font-size:13px;line-height:1.6}
+
+  /* ---------- automations ---------- */
+  .auto-list{display:grid;gap:10px;margin-top:16px}
+  .auto{
+    display:flex;gap:13px;align-items:flex-start;
+    padding:14px 15px;border-radius:16px;
+    background:rgba(255,255,255,.032);
+    border:1px solid var(--stroke-soft);
+    transition:border-color .2s ease, background .2s ease, transform .2s ease;
+  }
+  .auto:hover{border-color:rgba(167,139,250,.35);background:rgba(168,85,247,.08);transform:translateY(-1px)}
+  .auto-ic{
+    flex:0 0 38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:18px;
+    background:linear-gradient(150deg,rgba(168,85,247,.24),rgba(236,72,153,.14));
+    border:1px solid rgba(216,180,254,.2);
+  }
+  .auto-main{flex:1 1 auto;min-width:0}
+  .auto-title{font-size:14.2px;font-weight:750;letter-spacing:-.02em;line-height:1.4;margin:0}
+  .auto-sub{font-size:12px;color:var(--muted);margin:3px 0 0;line-height:1.45;letter-spacing:-.01em}
+  .auto-time{
+    flex:0 0 auto;text-align:right;font-size:11px;font-weight:800;color:#e9d5ff;
+    background:rgba(168,85,247,.14);border:1px solid rgba(216,180,254,.22);
+    padding:5px 9px;border-radius:9px;white-space:nowrap;line-height:1.3;
+  }
+  .auto-time small{display:block;font-size:9.5px;font-weight:700;color:#a78bfa;letter-spacing:.04em;margin-top:1px}
+  .auto.is-once .auto-time{background:rgba(251,191,36,.13);border-color:rgba(251,191,36,.3);color:#fde68a}
+  .auto.is-once .auto-time small{color:#d97706}
+  .auto.group-label{
+    background:none;border:0;padding:10px 2px 0;font-size:11px;font-weight:800;
+    letter-spacing:.1em;color:#a78bfa;text-transform:uppercase;
+  }
+  .auto.group-label:hover{transform:none;background:none;border-color:transparent}
+  .stat-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+
+  /* ---------- footer & toast ---------- */
+  footer{margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,.06);font-size:11.5px;color:#837a9e;line-height:1.7;text-align:center}
+  footer .heart{color:#f472b6}
+  .toast{
+    position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,18px);
+    z-index:60;max-width:min(88vw,420px);
+    padding:12px 18px;border-radius:14px;
+    background:rgba(28,18,48,.95);border:1px solid rgba(216,180,254,.3);
+    color:#f6efff;font-size:13px;font-weight:650;text-align:center;
+    box-shadow:0 20px 40px -20px #000;
+    opacity:0;pointer-events:none;transition:opacity .22s ease, transform .22s ease;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media(max-width:380px){
+    .tab{font-size:12px;padding:10px 2px}
+    .card{padding:17px}
+    .btn-row .btn{min-width:100%}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site-head">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">🔮</div>
+      <div>
+        <h1>오늘의 카드 <span class="thin">Today's Card</span></h1>
+        <p class="date-line" id="todayLine">오늘의 리딩을 준비하고 있어요…</p>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="오늘의 카드 메뉴">
+    <button class="tab" role="tab" id="tab-test" aria-controls="panel-test" aria-selected="true" data-tab="test">심리테스트</button>
+    <button class="tab" role="tab" id="tab-tarot" aria-controls="panel-tarot" aria-selected="false" data-tab="tarot" tabindex="-1">타로</button>
+    <button class="tab" role="tab" id="tab-fate" aria-controls="panel-fate" aria-selected="false" data-tab="fate" tabindex="-1">운세</button>
+    <button class="tab" role="tab" id="tab-auto" aria-controls="panel-auto" aria-selected="false" data-tab="auto" tabindex="-1">내 자동화</button>
+  </nav>
+
+  <main>
+    <!-- ================= 심리테스트 ================= -->
+    <section class="panel is-active" id="panel-test" role="tabpanel" aria-labelledby="tab-test">
+      <div class="card glow">
+        <span class="eyebrow">오늘의 심리테스트</span>
+        <h2 id="testHeading">숨은 성격 유형</h2>
+        <p class="lede" id="testSub">5개의 질문으로 오늘의 나를 들여다봐요.</p>
+        <div class="meta-row">
+          <span class="chip">5문항</span>
+          <span class="chip">약 1분</span>
+          <span class="chip" id="testCountChip">매일 새 테스트</span>
+        </div>
+      </div>
+
+      <div class="progress" aria-hidden="true"><div class="progress-bar" id="testProgress"></div></div>
+
+      <div id="quiz" aria-live="polite"></div>
+
+      <div class="card" id="testResult" hidden></div>
+
+      <div class="btn-row" id="testFoot" style="margin-top:16px">
+        <button class="btn btn-ghost" id="btnOtherTest">다른 테스트도 해보기</button>
+      </div>
+    </section>
+
+    <!-- ================= 타로 ================= -->
+    <section class="panel" id="panel-tarot" role="tabpanel" aria-labelledby="tab-tarot" hidden>
+      <div class="card glow">
+        <span class="eyebrow">오늘의 타로</span>
+        <h2>마음이 가는 카드 세 장</h2>
+        <p class="lede">연애 · 커리어 · 재물, 세 자리에 카드 한 장씩. 뒤집힌 카드는 지금의 흐름을 다르게 말해줘요.</p>
+        <div class="meta-row">
+          <span class="chip">메이저 아르카나 22장</span>
+          <span class="chip" id="tarotStatus">0 / 3 선택</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="deck" id="deck"></div>
+        <p class="deck-hint" id="deckHint">카드 세 장을 골라 주세요.</p>
+        <div class="btn-row">
+          <button class="btn btn-ghost" id="btnTarotReset" disabled>다시 뽑기</button>
+        </div>
+      </div>
+
+      <div id="tarotReading"></div>
+    </section>
+
+    <!-- ================= 운세 ================= -->
+    <section class="panel" id="panel-fate" role="tabpanel" aria-labelledby="tab-fate" hidden>
+      <div class="card glow">
+        <span class="eyebrow">오늘의 운세</span>
+        <h2>생년월일로 보는 오늘</h2>
+        <p class="lede">띠와 별자리, 그리고 오늘 하루의 기운을 정리해 드려요. 입력한 생년월일은 이 브라우저 밖으로 나가지 않아요.</p>
+      </div>
+
+      <div class="card">
+        <form id="fateForm" novalidate>
+          <label class="field-label" for="birthInput">생년월일</label>
+          <input class="input-date" type="date" id="birthInput" name="birth" min="1900-01-01" autocomplete="bday" required>
+          <p class="form-note">저장하지 않아요. 새로고침하면 사라집니다.</p>
+          <p class="error-msg" id="fateError" role="alert"></p>
+          <button class="btn btn-primary" type="submit" style="width:100%;margin-top:14px">오늘의 운세 보기</button>
+        </form>
+      </div>
+
+      <div id="fateResult"></div>
+    </section>
+
+    <!-- ================= 내 자동화 ================= -->
+    <section class="panel" id="panel-auto" role="tabpanel" aria-labelledby="tab-auto" hidden>
+      <div class="card glow">
+        <span class="eyebrow">자동화 루틴</span>
+        <h2>매일 알아서 챙기는 일들</h2>
+        <p class="lede">반복되는 확인·알림·구매를 루틴으로 묶어두고, 시간이 되면 알아서 알려드려요. 아래는 지금 돌고 있는 루틴 목록이에요.</p>
+        <div class="stat-row">
+          <span class="chip">🔄 정기 루틴 7개</span>
+          <span class="chip">📌 예약된 1회성 4개</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>정기 루틴</h3>
+        <div class="auto-list" id="autoDaily"></div>
+
+        <h3 style="margin-top:22px">예약된 1회성 알림</h3>
+        <div class="auto-list" id="autoOnce"></div>
+
+        <p class="form-note" style="margin-top:18px">시간은 모두 한국 시간(KST) 기준이에요. 개인정보는 표시하지 않아요.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>재미로 보는 콘텐츠예요. 중요한 결정의 근거로 삼지는 마세요. <span class="heart">♥</span><br>
+    이 페이지는 어떤 개인정보도 서버로 보내지 않아요.</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* =========================================================
+   작은 도우미들
+   ========================================================= */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.prototype.slice.call((r || document).querySelectorAll(s));
+const WEEK = ['일','월','화','수','목','금','토'];
+const pad = n => String(n).padStart(2, '0');
+function dateKey(d){ d = d || new Date(); return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()); }
+function dayNumber(d){
+  d = d || new Date();
+  return Math.floor(new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime() / 86400000);
+}
+function hash(str){
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < str.length; i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function rng(seed){
+  let a = seed >>> 0;
+  return function(){
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function shuffle(r, arr){
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(r() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a;
+}
+const pick = (r, arr) => arr[Math.floor(r() * arr.length)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+let toastTimer = null;
+function toast(msg){
+  const el = $('#toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+}
+
+function copyFallback(text){
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+async function shareText(title, text){
+  if (navigator.share){
+    try { await navigator.share({ title: title, text: text }); return; } catch(e){ if (e && e.name === 'AbortError') return; }
+  }
+  try {
+    if (navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(text); toast('결과를 복사했어요. 붙여넣기만 하면 돼요.'); return; }
+  } catch(e){ /* 아래 fallback */ }
+  if (copyFallback(text)) toast('결과를 복사했어요. 붙여넣기만 하면 돼요.');
+  else toast('복사가 안 됐어요. 길게 눌러 복사해 주세요.');
+}
+
+/* =========================================================
+   헤더 · 탭
+   ========================================================= */
+function paintToday(){
+  const d = new Date();
+  $('#todayLine').textContent = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + WEEK[d.getDay()] + '요일 · 오늘의 리딩이 준비됐어요';
+}
+
+const TAB_NAMES = ['test','tarot','fate','auto'];
+function activateTab(name, updateHash){
+  if (TAB_NAMES.indexOf(name) < 0) name = 'test';
+  $$('.tab').forEach(t => {
+    const on = t.getAttribute('data-tab') === name;
+    t.setAttribute('aria-selected', on ? 'true' : 'false');
+    t.tabIndex = on ? 0 : -1;
+  });
+  $$('.panel').forEach(p => {
+    const on = p.id === 'panel-' + name;
+    p.classList.toggle('is-active', on);
+    p.hidden = !on;
+  });
+  if (updateHash && history.replaceState) history.replaceState(null, '', '#' + name);
+  return name;
+}
+function initTabs(){
+  $$('.tab').forEach(tab => {
+    tab.addEventListener('click', () => activateTab(tab.getAttribute('data-tab'), true));
+    tab.addEventListener('keydown', ev => {
+      const i = TAB_NAMES.indexOf(tab.getAttribute('data-tab'));
+      let next = -1;
+      if (ev.key === 'ArrowRight') next = (i + 1) % TAB_NAMES.length;
+      else if (ev.key === 'ArrowLeft') next = (i - 1 + TAB_NAMES.length) % TAB_NAMES.length;
+      else if (ev.key === 'Home') next = 0;
+      else if (ev.key === 'End') next = TAB_NAMES.length - 1;
+      if (next >= 0){
+        ev.preventDefault();
+        const target = $$('.tab')[next];
+        activateTab(TAB_NAMES[next], true);
+        target.focus();
+      }
+    });
+  });
+  const fromHash = (location.hash || '').replace('#','');
+  activateTab(TAB_NAMES.indexOf(fromHash) >= 0 ? fromHash : 'test', false);
+}
+
+/* =========================================================
+   심리테스트 데이터
+   ========================================================= */
+const TESTS = [
+{
+  id:'persona', heading:'숨은 성격 유형', theme:'성격',
+  sub:'아무도 안 볼 때의 나는 어떤 사람일까요? 5문항으로 오늘의 나를 들여다봐요.',
+  questions:[
+    { q:'아침에 눈을 뜨면 가장 먼저 드는 생각은?', options:[
+      {t:'오늘 하루의 분위기가 먼저 그려진다', type:0},
+      {t:'오늘 꼭 끝내야 할 일이 자동으로 떠오른다', type:1},
+      {t:'어제 연락한 사람이 잘 지냈는지 궁금하다', type:2},
+      {t:'갑자기 뭔가 새로운 걸 시작하고 싶다', type:3} ]},
+    { q:'갑자기 하루가 비었다. 가장 끌리는 건?', options:[
+      {t:'창가 자리에서 책이나 음악에 빠지기', type:0},
+      {t:'밀린 일 하나를 깔끔하게 끝내기', type:1},
+      {t:'오랜만에 사람을 만나 수다 떨기', type:2},
+      {t:'지도에 없는 동네로 훌쩍 떠나기', type:3} ]},
+    { q:'결정을 내려야 할 때 나는?', options:[
+      {t:'마음이 끌리는 쪽을 먼저 본다', type:0},
+      {t:'가장 효율적인 쪽을 계산한다', type:1},
+      {t:'모두가 괜찮아지는 쪽을 고른다', type:2},
+      {t:'재미있어 보이는 쪽을 택한다', type:3} ]},
+    { q:'힘든 일이 생겼을 때?', options:[
+      {t:'혼자 조용히 음악을 들으며 정리한다', type:0},
+      {t:'원인과 해결책을 적어본다', type:1},
+      {t:'누군가에게 털어놓는다', type:2},
+      {t:'일단 몸을 움직인다', type:3} ]},
+    { q:'주변에서 자주 듣는 말은?', options:[
+      {t:'"생각이 참 많다"', type:0},
+      {t:'"일 진짜 잘한다"', type:1},
+      {t:'"같이 있으면 편하다"', type:2},
+      {t:'"진짜 재밌는 사람이다"', type:3} ]}
+  ],
+  results:[
+    { emoji:'🌙', name:'새벽 감성 몽상가', tagline:'머릿속에 늘 한 편의 영화가 흐르는 사람',
+      desc:'혼자 있는 시간에 마음이 충전되는 타입이에요. 작은 장면, 오래된 노래, 낯선 문장에서 오래 머무는 감정을 잘 알아채죠. 그래서 사람의 말투나 표정 변화도 유난히 빨리 눈치챕니다. 생각이 많아 스스로 지칠 때가 있지만, 그 섬세함이 당신의 가장 큰 재능이에요.',
+      strengths:['감수성','관찰력','상상력'],
+      tip:'오늘 떠오른 생각 하나를 메모로 남겨보세요. 흐릿한 감정이 문장이 되면 훨씬 가벼워져요.' },
+    { emoji:'🔥', name:'현실 돌파형', tagline:'생각보다 손이 먼저 나가는 해결사',
+      desc:'머뭇거리는 시간이 아까운 사람이에요. 문제가 생기면 감정을 정리하기 전에 할 수 있는 일부터 찾습니다. 그래서 주변에서 "믿고 맡기는" 사람이 되지만, 그 속도에 스스로 지칠 때도 있어요. 가끔은 멈춰서 왜 이 일을 하는지 물어보면 더 멀리 갈 수 있습니다.',
+      strengths:['실행력','판단력','책임감'],
+      tip:'오늘 할 일 목록에서 하나만 지워보세요. 비우는 것도 실력이에요.' },
+    { emoji:'🌿', name:'다정한 조율자', tagline:'모두가 편안해지는 쪽을 먼저 찾는 사람',
+      desc:'분위기를 읽는 감각이 좋아요. 누가 말을 아끼고 있는지, 어디서 공기가 불편해지는지 금방 알아차리죠. 덕분에 사람들 사이에서 안식처 같은 존재가 되지만, 정작 자기 감정은 뒤로 미루기 쉬워요.',
+      strengths:['경청','배려','안정감'],
+      tip:'오늘 한 번은 "나는 어때?"를 먼저 물어보세요. 당신의 취향도 충분히 중요해요.' },
+    { emoji:'⚡', name:'즉흥 모험가', tagline:'지도에 없는 길에서 에너지를 얻는 사람',
+      desc:'새로운 자극에 몸이 먼저 반응하는 타입이에요. 계획이 어긋나면 오히려 신이 나고, 같은 하루가 반복되면 숨이 막히죠. 순발력이 좋아 어떤 상황에서도 재미를 찾아냅니다. 다만 시작만 하고 끝맺음을 미룰 때가 있어요.',
+      strengths:['순발력','용기','유연함'],
+      tip:'오늘 시작한 일 하나만 끝까지 붙잡아 보세요. 마무리에도 짜릿함이 있어요.' }
+  ]
+},
+{
+  id:'romance', heading:'나의 연애 스타일', theme:'연애',
+  sub:'좋아하는 사람 앞에서 나는 어떤 모습일까요? 솔직하게 골라보세요.',
+  questions:[
+    { q:'썸 타는 사람에게 하루 연락은?', options:[
+      {t:'보고 싶은 순간마다 바로 보낸다', type:2},
+      {t:'하루 한두 번, 일정하게 보낸다', type:1},
+      {t:'상대가 오면 답하는 편이다', type:3},
+      {t:'맛있는 거 사진으로 안부를 전한다', type:0} ]},
+    { q:'데이트를 계획할 때?', options:[
+      {t:'가고 싶은 곳을 정해서 데려간다', type:2},
+      {t:'동선과 예약까지 미리 끝낸다', type:1},
+      {t:'만나서 끌리는 대로 움직인다', type:3},
+      {t:'상대가 가고 싶은 곳을 먼저 묻는다', type:0} ]},
+    { q:'연락이 반나절 없다?', options:[
+      {t:'내가 먼저 보낸다', type:2},
+      {t:'별일 아니라고 생각하고 내 할 일 한다', type:1},
+      {t:'하다 보면 나도 잊는다', type:3},
+      {t:'괜히 걱정돼서 안부를 묻는다', type:0} ]},
+    { q:'좋아한다는 표현은?', options:[
+      {t:'말로 자주 한다', type:2},
+      {t:'챙겨주고 챙김받는 걸로 한다', type:0},
+      {t:'함께하는 시간을 늘리는 걸로 한다', type:1},
+      {t:'티 안 나게, 눈치채게 한다', type:3} ]},
+    { q:'다툰 다음 날?', options:[
+      {t:'먼저 사과하고 바로 풀고 싶다', type:2},
+      {t:'시간을 두고 정리한 뒤 말한다', type:1},
+      {t:'먼저 연락이 오길 기다린다', type:3},
+      {t:'작은 선물로 마음을 전한다', type:0} ]}
+  ],
+  results:[
+    { emoji:'💌', name:'다정한 표현러', tagline:'좋아하는 마음을 자주 말로 보여주는 사람',
+      desc:'상대가 좋아하는 걸 기억해뒀다가 슬쩍 챙겨주는 타입이에요. 애정 표현이 자연스럽고, 상대의 기분을 먼저 살핍니다. 다만 표현이 앞서 상대의 속도를 놓칠 때가 있어요.',
+      strengths:['표현력','세심함','따뜻함'],
+      tip:'오늘은 한 번 말 대신 기다려보세요. 상대가 먼저 다가올 자리를 남겨주는 것도 사랑이에요.' },
+    { emoji:'🧸', name:'안정형 곰돌이', tagline:'천천히, 오래 가는 사랑을 만드는 사람',
+      desc:'급하게 시작하기보다 신뢰가 쌓일 때 마음이 열려요. 약속을 지키고 연락이 일정해서 상대에게 안심을 줍니다. 다만 안정에 익숙해 새로움을 잊을 때가 있어요.',
+      strengths:['신뢰','책임감','꾸준함'],
+      tip:'오늘 평소 하지 않던 작은 이벤트를 하나 준비해보세요. 익숙함에 설렘 한 스푼이면 충분해요.' },
+    { emoji:'🎯', name:'직진형 돌격대', tagline:'마음이 가면 고민 없이 다가가는 사람',
+      desc:'좋아하면 티가 나는 타입이에요. 마음을 숨기느라 시간을 쓰기 아까워서 먼저 고백하고 먼저 연락합니다. 그 솔직함이 매력이지만, 상대가 마음을 정리할 시간을 잊기도 해요.',
+      strengths:['솔직함','추진력','열정'],
+      tip:'오늘 한 번은 질문으로 대화를 이어가보세요. 알려는 마음이 고백보다 깊게 닿을 때가 있어요.' },
+    { emoji:'🌫️', name:'밀당형 미스터리', tagline:'마음을 쉽게 다 보여주지 않는 사람',
+      desc:'감정을 아껴두는 편이라 상대가 자꾸 궁금해져요. 혼자만의 시간이 필요하고, 그 경계를 지키는 게 편안합니다. 다만 표현을 아끼다 오해를 살 수 있어요.',
+      strengths:['신비감','독립심','집중력'],
+      tip:'오늘은 속마음 한 조각을 일부러 꺼내보세요. 조금 보여주는 쪽이 더 매력적일 때가 있어요.' }
+  ]
+},
+{
+  id:'stress', heading:'스트레스 대처법', theme:'마음',
+  sub:'지칠 때 나도 모르게 하는 행동에 답이 있어요.',
+  questions:[
+    { q:'지친 날 퇴근 후 가장 먼저 하는 건?', options:[
+      {t:'아무것도 안 하고 눕는다', type:0},
+      {t:'친구에게 전화한다', type:1},
+      {t:'운동복부터 찾는다', type:2},
+      {t:'조용히 산책하며 정리한다', type:3} ]},
+    { q:'큰 실수를 했을 때?', options:[
+      {t:'일단 잊으려고 다른 걸 한다', type:0},
+      {t:'누군가에게 바로 털어놓는다', type:1},
+      {t:'지금 할 수 있는 수습부터 한다', type:2},
+      {t:'왜 그랬는지 곱씹어본다', type:3} ]},
+    { q:'잠이 오지 않을 때?', options:[
+      {t:'영상을 틀어놓고 흘려본다', type:0},
+      {t:'친구와 메시지를 주고받는다', type:1},
+      {t:'몸이 피곤해질 때까지 움직인다', type:2},
+      {t:'호흡을 세며 가라앉힌다', type:3} ]},
+    { q:'힘든 티를 내는 편인가?', options:[
+      {t:'잘 안 낸다, 혼자 숨긴다', type:0},
+      {t:'말하다 보면 다 말하게 된다', type:1},
+      {t:'행동으로 보여준다', type:2},
+      {t:'담담하게 말한다', type:3} ]},
+    { q:'나를 가장 빨리 회복시키는 건?', options:[
+      {t:'아무 생각 없는 시간', type:0},
+      {t:'사람과의 대화', type:1},
+      {t:'땀 흘리는 몸', type:2},
+      {t:'조용한 사색', type:3} ]}
+  ],
+  results:[
+    { emoji:'🛌', name:'회피형 휴식러', tagline:'일단 눕고 보는 회복 전문가',
+      desc:'지치면 아무것도 안 하는 게 가장 빠른 회복법이에요. 문제를 잊는 게 아니라 잠시 내려놓고 힘을 채우는 방식이죠. 다만 미뤄둔 일이 쌓이면 더 무거워집니다.',
+      strengths:['회복탄력성','자기 보호','유연함'],
+      tip:'오늘 30분만 아무것도 하지 말고, 그다음 한 가지만 처리해보세요. 회복과 정리가 같이 가요.' },
+    { emoji:'🗣️', name:'수다형 토커', tagline:'말로 풀어야 마음이 정리되는 사람',
+      desc:'고민을 혼자 담아두면 더 커져요. 누군가에게 말하는 순간 절반은 해결됩니다. 그래서 친구에게는 좋은 상담자가 되지만, 상대의 에너지를 다 쓰지 않도록 속도를 조절하면 좋아요.',
+      strengths:['표현력','공감','관계 회복력'],
+      tip:'오늘은 한 사람에게만 이야기해보세요. 깊은 대화 하나가 열 번의 수다보다 나아요.' },
+    { emoji:'🏃', name:'돌파형 러너', tagline:'몸을 움직여서 답을 찾는 사람',
+      desc:'머리로 정리되지 않는 건 몸으로 넘기는 편이에요. 뛰고 나면 이상하게 문제가 작아져 있죠. 다만 지칠 때까지 밀어붙이면 회복이 더 오래 걸립니다.',
+      strengths:['추진력','체력','결단력'],
+      tip:'오늘 운동은 80%만 해보세요. 여유를 남기는 연습이 다음 날의 힘이 돼요.' },
+    { emoji:'🧘', name:'관조형 명상가', tagline:'한 걸음 물러나 전체를 보는 사람',
+      desc:'감정이 올라와도 바로 반응하지 않고 한 번 들여다봐요. 그 침착함이 주변을 안정시키지만, 혼자 삼키는 시간이 길어지면 누구에게도 말하지 못하게 됩니다.',
+      strengths:['침착함','통찰','자기 인식'],
+      tip:'오늘 느낀 감정에 이름을 하나 붙여보세요. 이름이 붙으면 훨씬 다루기 쉬워져요.' }
+  ]
+},
+{
+  id:'money', heading:'돈을 쓰는 방식', theme:'소비',
+  sub:'통장이 알려주지 않는 내 소비 성향을 찾아봐요.',
+  questions:[
+    { q:'마음에 드는 물건을 봤다?', options:[
+      {t:'일단 장바구니에 담는다', type:0},
+      {t:'가격을 비교하고 결정한다', type:1},
+      {t:'누구에게 어울릴지 먼저 생각한다', type:2},
+      {t:'필요한지 일주일 고민한다', type:3} ]},
+    { q:'월급날 가장 먼저 하는 건?', options:[
+      {t:'맛있는 걸 먹으며 기분 낸다', type:0},
+      {t:'고정 지출과 카드값을 정리한다', type:1},
+      {t:'가족이나 친구를 챙긴다', type:2},
+      {t:'저축·적립부터 넣는다', type:3} ]},
+    { q:'지출 기록은?', options:[
+      {t:'거의 안 한다', type:0},
+      {t:'앱으로 꼼꼼히 남긴다', type:1},
+      {t:'남에게 쓴 건 다 기억난다', type:2},
+      {t:'잔고만 확인한다', type:3} ]},
+    { q:'갖고 싶은 게 생기면?', options:[
+      {t:'그날 바로 산다', type:0},
+      {t:'일주일 고민하고 산다', type:1},
+      {t:'함께 쓸 사람을 떠올린다', type:2},
+      {t:'필요할 때까지 참는다', type:3} ]},
+    { q:'목돈이 생기면 가장 먼저?', options:[
+      {t:'여행이나 취미에 쓴다', type:0},
+      {t:'적립이나 투자로 돌린다', type:1},
+      {t:'부모님이나 친구에게 쓴다', type:2},
+      {t:'비상금으로 묶어둔다', type:3} ]}
+  ],
+  results:[
+    { emoji:'🛍️', name:'즉흥 소비러', tagline:'지금 이 순간의 기분에 충실한 사람',
+      desc:'기분이 좋으면 사고, 기분이 나쁘면 더 사요. 그 순간의 만족을 아는 능력이지만 통장은 자꾸 놀라죠. 소액 결제는 가볍게, 큰 지출만 하루 미루면 균형이 잡힙니다.',
+      strengths:['결단력','삶의 만족감','낙관'],
+      tip:'오늘 장바구니에 담고 결제는 내일로. 하루만 지나도 절반은 필요 없어져요.' },
+    { emoji:'📊', name:'계획형 재테크러', tagline:'숫자로 미래를 그리는 사람',
+      desc:'고정 지출을 정리하고 적립을 먼저 챙기는 타입이에요. 계획대로 흘러갈 때 안심이 되지만, 예상 밖의 지출에 유난히 예민해지기도 합니다.',
+      strengths:['절제력','분석력','꾸준함'],
+      tip:'오늘은 계획에 없는 작은 지출 하나를 허락해보세요. 여유도 예산이에요.' },
+    { emoji:'🎁', name:'나눔형 큰손', tagline:'쓸 때 사람을 먼저 생각하는 사람',
+      desc:'나에게 쓰는 돈보다 누군가에게 쓰는 돈에서 기쁨을 느껴요. 인심이 좋아 사람이 모이지만, 정작 내 몫은 늘 뒤로 밀리죠.',
+      strengths:['넉넉함','관계 지향','따뜻함'],
+      tip:'오늘 쓸 돈의 10%는 나에게 먼저 쓰세요. 나를 챙기는 것도 나눔의 일부예요.' },
+    { emoji:'🐿️', name:'저축형 다람쥐', tagline:'모으는 재미로 사는 사람',
+      desc:'잔고가 늘어나는 걸 보면 마음이 놓여요. 위기 대응력이 좋고 쉽게 흔들리지 않지만, 써야 할 때도 아까워 멈칫할 때가 있습니다.',
+      strengths:['절약','안정감','자기 통제'],
+      tip:'오늘 꼭 필요했던 지출 하나는 미루지 마세요. 좋은 지출은 아껴야 할 돈이 아니에요.' }
+  ]
+},
+{
+  id:'friends', heading:'친구들이 보는 나', theme:'관계',
+  sub:'내가 생각하는 나와, 친구들이 보는 나는 얼마나 다를까요?',
+  questions:[
+    { q:'모임에서 나는?', options:[
+      {t:'제일 먼저 웃긴다', type:0},
+      {t:'고민 상담을 받고 있다', type:1},
+      {t:'조용히 듣다가 한마디 던진다', type:2},
+      {t:'처음 온 사람에게 먼저 말을 건다', type:3} ]},
+    { q:'친구가 울고 있으면?', options:[
+      {t:'웃게 만들 방법부터 찾는다', type:0},
+      {t:'이유를 묻고 같이 정리한다', type:1},
+      {t:'옆에 조용히 앉아 있는다', type:2},
+      {t:'다른 친구도 불러 함께 있어준다', type:3} ]},
+    { q:'단체 채팅방에서?', options:[
+      {t:'이모티콘으로 분위기를 띄운다', type:0},
+      {t:'쓸 만한 정보와 링크를 공유한다', type:1},
+      {t:'읽고만 있는 편이다', type:2},
+      {t:'모두에게 골고루 말을 건다', type:3} ]},
+    { q:'약속이 갑자기 취소되면?', options:[
+      {t:'다른 재밌는 걸 찾는다', type:0},
+      {t:'그 시간에 밀린 일을 한다', type:1},
+      {t:'혼자만의 시간으로 만든다', type:2},
+      {t:'다른 사람을 불러본다', type:3} ]},
+    { q:'비밀을 들었을 때?', options:[
+      {t:'웃으면서 가볍게 넘긴다', type:0},
+      {t:'잘 기억해두고 챙긴다', type:1},
+      {t:'절대 말하지 않는다', type:2},
+      {t:'걱정되면 조용히 안부를 묻는다', type:3} ]}
+  ],
+  results:[
+    { emoji:'🎤', name:'분위기 메이커', tagline:'어색한 공기를 웃음으로 바꾸는 사람',
+      desc:'모임에 도착하는 순간 공기가 밝아져요. 말보다 표정과 리액션으로 사람을 편하게 만듭니다. 다만 정작 힘들 때는 웃어 넘기는 습관이 있어요.',
+      strengths:['유쾌함','순발력','친화력'],
+      tip:'오늘은 웃기기 전에 "나 요즘 좀 힘들어"를 꺼내보세요. 그 말도 사람을 가깝게 해요.' },
+    { emoji:'🧠', name:'든든한 조언자', tagline:'고민 상담이 자연스럽게 모이는 사람',
+      desc:'들어주는 힘이 좋아서 사람들이 먼저 찾아와요. 상황을 정리해서 말해주는 능력도 뛰어나죠. 다만 남의 문제에 너무 오래 머물다 내 에너지를 잃습니다.',
+      strengths:['경청','정리 능력','신뢰'],
+      tip:'오늘 상담은 한 번만, 마무리는 "그럼 너는 어떻게 하고 싶어?"로 끝내보세요.' },
+    { emoji:'🎧', name:'조용한 관찰자', tagline:'말수는 적어도 다 보고 있는 사람',
+      desc:'대화보다 관찰이 편한 타입이에요. 그래서 사람에 대해 놀랍도록 정확하게 알고 있고, 필요한 순간에 정확한 한마디를 건넵니다. 다만 먼저 다가가지 않아 오해받기도 해요.',
+      strengths:['관찰력','집중력','정확한 조언'],
+      tip:'오늘 한 번 먼저 말을 걸어보세요. 당신이 생각보다 반가운 사람이라는 걸 알게 될 거예요.' },
+    { emoji:'🌈', name:'모두의 친구', tagline:'누구와도 어색하지 않은 사람',
+      desc:'처음 만난 사람과도 금세 친해지고, 어느 모임에나 자연스럽게 섞여요. 폭넓은 관계가 자산이지만, 깊은 쪽은 조금 비어 있을 수 있어요.',
+      strengths:['적응력','포용력','친화력'],
+      tip:'오늘은 한 사람과만 오래 이야기해보세요. 넓이 옆에 깊이를 하나 더하는 날이에요.' }
+  ]
+},
+{
+  id:'work', heading:'일할 때의 나', theme:'일',
+  sub:'회의실에서, 마감 앞에서 드러나는 나의 일하는 방식.',
+  questions:[
+    { q:'새 프로젝트를 받으면?', options:[
+      {t:'일단 바로 시작한다', type:0},
+      {t:'역할부터 나눈다', type:1},
+      {t:'계획서를 꼼꼼히 쓴다', type:2},
+      {t:'전체 그림을 오래 생각한다', type:3} ]},
+    { q:'회의에서 나는?', options:[
+      {t:'결론부터 말한다', type:0},
+      {t:'모두의 의견을 먼저 묻는다', type:1},
+      {t:'빠진 디테일을 짚는다', type:2},
+      {t:'조용히 듣다가 핵심만 말한다', type:3} ]},
+    { q:'마감이 코앞일 때?', options:[
+      {t:'속도를 올려 끝낸다', type:0},
+      {t:'팀에 도움을 요청한다', type:1},
+      {t:'남아서 완성도를 높인다', type:2},
+      {t:'우선순위를 다시 정리한다', type:3} ]},
+    { q:'어떤 순간에 가장 뿌듯한가?', options:[
+      {t:'성과를 냈을 때', type:0},
+      {t:'함께 잘 됐을 때', type:1},
+      {t:'디테일을 알아봐 줄 때', type:2},
+      {t:'내 방식대로 해냈을 때', type:3} ]},
+    { q:'나에게 일이란?', options:[
+      {t:'성취', type:0},
+      {t:'사람', type:1},
+      {t:'작품', type:2},
+      {t:'생활의 일부', type:3} ]}
+  ],
+  results:[
+    { emoji:'🚀', name:'성과형 해결사', tagline:'결론부터 내고 빠르게 움직이는 사람',
+      desc:'회의가 길어지면 답답해요. 목표가 정해지면 경로를 빠르게 찾아 성과로 증명합니다. 다만 그 과정에서 사람의 속도를 놓칠 때가 있어요.',
+      strengths:['추진력','결단력','결과 지향'],
+      tip:'오늘은 결론 전에 한 사람의 의견을 더 들어보세요. 속도가 조금 줄어도 결과가 단단해져요.' },
+    { emoji:'🤝', name:'팀워크 조율러', tagline:'일이 사람을 통해 굴러간다고 믿는 사람',
+      desc:'역할을 나누고 갈등을 조정하는 데 능해요. 팀이 좋은 상태일 때 성과가 크게 나죠. 다만 모두를 만족시키려다 정작 내 몫을 놓칠 수 있습니다.',
+      strengths:['협업','조율','신뢰'],
+      tip:'오늘은 내가 맡은 부분을 먼저 확실히 끝내보세요. 좋은 조율은 내 몫에서 시작돼요.' },
+    { emoji:'📚', name:'완벽주의 장인', tagline:'디테일에서 완성도를 끌어올리는 사람',
+      desc:'마감이 코앞인데도 문장 하나를 다시 봐요. 그 집요함이 결과물의 품질을 만듭니다. 다만 시작이 늦어지거나 스스로를 몰아붙이기 쉬워요.',
+      strengths:['꼼꼼함','집중력','완성도'],
+      tip:'오늘은 90%에서 한 번 멈춰보세요. 나머지 10%는 내일의 눈이 더 잘 봐요.' },
+    { emoji:'🕊️', name:'마이페이스 자유인', tagline:'스스로 정한 리듬으로 일하는 사람',
+      desc:'지시보다 목표가 주어질 때 능률이 올라요. 전체 그림을 오래 생각한 뒤 한 번에 몰아치는 스타일이죠. 다만 중간 공유가 없으면 팀이 불안해합니다.',
+      strengths:['자기주도성','집중력','독창성'],
+      tip:'오늘 진행 상황을 한 줄만 공유해보세요. 알려주는 것만으로도 신뢰가 커져요.' }
+  ]
+}
+];
+
+/* =========================================================
+   심리테스트 동작
+   ========================================================= */
+const quizState = { ti: 0, qi: 0, answers: [], scores: [0,0,0,0], done: false };
+
+function currentTest(){ return TESTS[quizState.ti]; }
+
+function renderTestIntro(){
+  const t = currentTest();
+  $('#testHeading').textContent = t.heading;
+  $('#testSub').textContent = t.sub;
+  $('#testCountChip').textContent = '전체 ' + TESTS.length + '가지 테스트';
+}
+
+function startTest(ti){
+  quizState.ti = ti;
+  quizState.qi = 0;
+  quizState.answers = [];
+  quizState.scores = [0,0,0,0];
+  quizState.done = false;
+  $('#testResult').hidden = true;
+  $('#testResult').innerHTML = '';
+  $('#testFoot').hidden = false;
+  renderTestIntro();
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const t = currentTest();
+  const q = t.questions[quizState.qi];
+  const total = t.questions.length;
+  $('#testProgress').style.width = Math.round(((quizState.qi + 1) / total) * 100) + '%';
+  const letters = ['A','B','C','D'];
+  const opts = q.options.map(function(o, i){
+    return '<button class="option" type="button" data-i="' + i + '">' +
+      '<span class="key" aria-hidden="true">' + letters[i] + '</span>' +
+      '<span>' + esc(o.t) + '</span></button>';
+  }).join('');
+  $('#quiz').innerHTML =
+    '<div class="card">' +
+      '<div class="q-head"><span class="q-index">Q' + (quizState.qi + 1) + ' / ' + total + '</span>' +
+      '<span class="chip">' + esc(t.theme) + '</span></div>' +
+      '<p class="q-text">' + esc(q.q) + '</p>' +
+      '<div class="options" role="group" aria-label="선택지">' + opts + '</div>' +
+      '<div class="q-nav">' +
+        (quizState.qi > 0 ? '<button class="link-btn" type="button" id="btnPrev">← 이전 질문</button>' : '<span></span>') +
+        '<span style="font-size:12px;color:#7d7398">' + (total - quizState.qi - 1) + '문항 남음</span>' +
+      '</div>' +
+    '</div>';
+
+  $$('#quiz .option').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      const idx = Number(btn.getAttribute('data-i'));
+      $$('#quiz .option').forEach(function(b){ b.classList.remove('picked'); });
+      btn.classList.add('picked');
+      answerQuestion(idx);
+    });
+  });
+  const prev = $('#btnPrev');
+  if (prev) prev.addEventListener('click', function(){
+    if (quizState.qi > 0){
+      quizState.qi--;
+      quizState.answers.pop();
+      renderQuestion();
+    }
+  });
+}
+
+function answerQuestion(idx){
+  const t = currentTest();
+  const q = t.questions[quizState.qi];
+  const type = q.options[idx].type;
+  quizState.answers.push(idx);
+  quizState.scores[type] += 1;
+  setTimeout(function(){
+    if (quizState.qi < t.questions.length - 1){
+      quizState.qi++;
+      renderQuestion();
+    } else {
+      renderResult();
+    }
+  }, 210);
+}
+
+function renderResult(){
+  const t = currentTest();
+  const scores = quizState.scores;
+  let max = 0;
+  for (let i = 1; i < scores.length; i++) if (scores[i] > scores[max]) max = i;
+  const r = t.results[max];
+  const total = scores.reduce(function(a,b){ return a + b; }, 0) || 5;
+  const pct = scores.map(function(s){ return Math.round((s / total) * 100); });
+
+  const bars = t.results.map(function(item, i){
+    const top = i === max ? ' top' : '';
+    return '<div class="bar-row' + top + '">' +
+      '<span>' + esc(item.name) + '</span>' +
+      '<span class="bar-track"><span class="bar-fill" data-w="' + pct[i] + '"></span></span>' +
+      '<span>' + pct[i] + '%</span></div>';
+  }).join('');
+
+  $('#quiz').innerHTML = '';
+  $('#testProgress').style.width = '100%';
+  const box = $('#testResult');
+  box.hidden = false;
+  box.innerHTML =
+    '<div class="result-hero">' +
+      '<span class="result-emoji" aria-hidden="true">' + r.emoji + '</span>' +
+      '<h2 class="result-name">' + esc(r.name) + '</h2>' +
+      '<p class="result-tag">' + esc(r.tagline) + '</p>' +
+      '<div class="tags">' + r.strengths.map(function(s){ return '<span class="chip">' + esc(s) + '</span>'; }).join('') + '</div>' +
+    '</div>' +
+    '<div class="result-body">' + esc(r.desc) + '</div>' +
+    '<div class="quote">' + esc(r.tip) + '</div>' +
+    '<div class="bars" aria-label="유형별 점수">' + bars + '</div>' +
+    '<div class="btn-row">' +
+      '<button class="btn btn-primary" type="button" id="btnShareTest">결과 공유하기</button>' +
+      '<button class="btn btn-ghost" type="button" id="btnRetryTest">다시 하기</button>' +
+    '</div>';
+
+  requestAnimationFrame(function(){
+    setTimeout(function(){
+      $$('#testResult .bar-fill').forEach(function(el){ el.style.width = el.getAttribute('data-w') + '%'; });
+    }, 60);
+  });
+
+  $('#btnShareTest').addEventListener('click', function(){
+    const text = '[오늘의 심리테스트] ' + t.heading + '\n\n' + r.emoji + ' ' + r.name + '\n' + r.tagline + '\n\n' + (location.origin + location.pathname);
+    shareText('오늘의 심리테스트 결과', text);
+  });
+  $('#btnRetryTest').addEventListener('click', function(){ startTest(quizState.ti); });
+  box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function initTest(){
+  startTest(dayNumber() % TESTS.length);
+  $('#btnOtherTest').addEventListener('click', function(){
+    startTest((quizState.ti + 1) % TESTS.length);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
+/* =========================================================
+   타로 데이터
+   ========================================================= */
+const TAROT = [
+ { n:'바보', sym:'🃏', kw:['시작','자유','설렘'],
+   love:'계산 없는 설렘이 들어와요. 먼저 다가가도 괜찮은 날이에요.',
+   career:'새 시도에 운이 붙어요. 완벽한 준비보다 첫걸음이 중요해요.',
+   money:'작은 모험이 이득이 돼요. 큰 지출만 한 번 더 확인하세요.',
+   advice:'오늘은 “일단 해보기”가 정답이에요.',
+   rev:'시작이 겁나도 괜찮아요. 한 걸음만 작게 떼어보세요.' },
+ { n:'마법사', sym:'✨', kw:['재능','의지','언어'],
+   love:'말 한마디가 관계를 바꿔요. 솔직한 표현이 통하는 날이에요.',
+   career:'가진 것을 꺼내 쓰면 결과가 나요. 미뤄둔 제안을 꺼내보세요.',
+   money:'아이디어가 돈이 돼요. 다만 말만 앞서지 않게 조심하세요.',
+   advice:'당신에겐 이미 도구가 다 있어요. 오늘 하나만 쓰면 돼요.',
+   rev:'재능이 흐려져 있어요. 욕심을 덜고 하나에 집중하세요.' },
+ { n:'여사제', sym:'🌙', kw:['직감','비밀','침묵'],
+   love:'말보다 분위기가 먼저 와요. 서두르지 말고 흐름을 보세요.',
+   career:'아직 공개되지 않은 정보가 있어요. 관찰이 무기가 되는 날이에요.',
+   money:'직감이 맞을 수 있어요. 다만 검증 없는 큰 결정은 미루세요.',
+   advice:'오늘은 답을 찾기보다 질문을 잘 들어보세요.',
+   rev:'확신이 흔들릴 때예요. 남의 말보다 내 감각을 믿으세요.' },
+ { n:'여황제', sym:'🌷', kw:['풍요','돌봄','매력'],
+   love:'다정함이 그대로 전해져요. 표현할수록 관계가 익어요.',
+   career:'돌보고 키우는 일에서 성과가 나요. 후배와 동료에게 힘을 주세요.',
+   money:'쓰는 만큼 채워지는 날이에요. 좋은 것에 쓰는 돈은 아깝지 않아요.',
+   advice:'오늘 나를 예쁘게 대접해 주세요. 그게 주변까지 따뜻하게 해요.',
+   rev:'돌봄이 지나쳐 지쳤어요. 나에게 먼저 베풀어도 괜찮아요.' },
+ { n:'황제', sym:'🏛️', kw:['질서','책임','주도'],
+   love:'관계의 규칙을 정할 때예요. 든든함이 매력이 돼요.',
+   career:'내가 판을 잡아야 풀려요. 결정을 미루지 마세요.',
+   money:'고정 지출을 정리하면 흐름이 잡혀요.',
+   advice:'오늘은 한 가지 규칙만 세워 지켜보세요.',
+   rev:'통제하려는 마음이 강해졌어요. 힘을 조금 내려놓으세요.' },
+ { n:'교황', sym:'🕯️', kw:['배움','조언','전통'],
+   love:'익숙한 방식이 편안해요. 소개팅이나 주변의 인연이 열려요.',
+   career:'선배나 멘토의 조언이 답이에요. 혼자 고민하지 마세요.',
+   money:'검증된 방법이 안전해요. 새로운 상품은 천천히 보세요.',
+   advice:'오늘은 잘하는 사람에게 묻는 게 가장 빠른 길이에요.',
+   rev:'틀에 박힌 방식이 답답해요. 내 방식대로 해봐도 돼요.' },
+ { n:'연인', sym:'💞', kw:['선택','끌림','조화'],
+   love:'마음이 맞는 순간이 와요. 솔직하게 고백해도 좋아요.',
+   career:'좋은 파트너를 만나요. 협업에서 답이 나와요.',
+   money:'함께하는 지출이 늘어요. 미리 말해두면 편해요.',
+   advice:'오늘은 머리 대신 마음이 고르는 쪽을 따라보세요.',
+   rev:'선택이 흔들려요. 둘 다 잡으려 하면 둘 다 놓쳐요.' },
+ { n:'전차', sym:'🐎', kw:['전진','의지','승리'],
+   love:'밀고 나가면 통하는 날이에요. 속도 조절만 잊지 마세요.',
+   career:'목표를 향해 달리기 좋아요. 오늘 하나는 꼭 끝내세요.',
+   money:'강하게 밀어붙인 지출은 후회가 남을 수 있어요.',
+   advice:'방향을 정했으면 멈추지 마세요. 오늘은 앞으로만.',
+   rev:'힘이 분산됐어요. 하나를 고르면 다시 빨라져요.' },
+ { n:'힘', sym:'🦁', kw:['용기','인내','부드러움'],
+   love:'화내지 않고 다독이는 쪽이 이겨요.',
+   career:'급하지 않은 사람이 결국 이깁니다. 오늘은 버티는 게 실력이에요.',
+   money:'충동을 한 번만 참으면 결과가 달라져요.',
+   advice:'세게 밀지 말고 부드럽게 붙잡아 보세요.',
+   rev:'자신감이 흔들려요. 작은 일 하나를 해내며 다시 세워보세요.' },
+ { n:'은둔자', sym:'🏮', kw:['성찰','거리','지혜'],
+   love:'혼자만의 시간이 필요해요. 그게 관계에도 도움이 돼요.',
+   career:'집중해서 파고들기 좋은 날이에요. 회의보다 작업이 잘 풀려요.',
+   money:'지출을 다시 들여다보세요. 낭비가 보일 거예요.',
+   advice:'오늘은 사람보다 조용한 시간을 먼저 확보하세요.',
+   rev:'너무 오래 숨었어요. 작은 연락 하나로 문을 열어보세요.' },
+ { n:'운명의 수레바퀴', sym:'🎡', kw:['전환','타이밍','행운'],
+   love:'관계의 국면이 바뀌어요. 흐름에 몸을 맡겨보세요.',
+   career:'타이밍이 좋아요. 연락과 지원, 제안을 미루지 마세요.',
+   money:'뜻밖의 이득이 있어요. 다만 들뜬 소비는 조심하세요.',
+   advice:'오늘은 기회가 지나가기 전에 손을 들어보세요.',
+   rev:'지금은 잠시 멈춘 구간이에요. 다음 바퀴를 준비하세요.' },
+ { n:'정의', sym:'⚖️', kw:['균형','공정','결과'],
+   love:'감정보다 사실을 보세요. 균형이 잡히면 편안해져요.',
+   career:'노력한 만큼 정확히 돌아와요. 결과가 곧 증거예요.',
+   money:'계산을 분명히 하세요. 빌려준 돈은 말해두세요.',
+   advice:'오늘은 한쪽으로 치우친 것을 반듯하게 정리해보세요.',
+   rev:'억울한 마음이 쌓였어요. 말로 정리해야 풀려요.' },
+ { n:'매달린 사람', sym:'🙃', kw:['멈춤','관점','내려놓기'],
+   love:'기다리는 쪽이 답일 수 있어요. 밀지 마세요.',
+   career:'일이 안 풀린다면 각도를 바꿔보세요. 멈춤이 전략이 돼요.',
+   money:'지금 손해를 멈추는 게 이득이에요. 물타기는 신중히 하세요.',
+   advice:'오늘은 뒤집어서 한 번 보세요. 답이 다른 데 있어요.',
+   rev:'멈춰 있는 게 지겨워졌죠. 작은 시도 하나면 충분해요.' },
+ { n:'죽음', sym:'🥀', kw:['끝과 시작','정리','전환'],
+   love:'끝나야 시작되는 게 있어요. 미뤄둔 이야기를 꺼내세요.',
+   career:'하던 방식을 접을 때예요. 정리하면 다음이 빨라져요.',
+   money:'새는 지출을 끊기 좋은 날이에요. 구독부터 점검하세요.',
+   advice:'오늘 하나는 확실히 끝내세요. 그게 시작이 돼요.',
+   rev:'끝내지 못한 게 발목을 잡아요. 마무리에 하루를 쓰세요.' },
+ { n:'절제', sym:'🍷', kw:['조율','중용','회복'],
+   love:'감정의 온도를 맞추면 관계가 편안해져요.',
+   career:'여러 일을 조율하기 좋은 날이에요. 균형이 성과를 만들어요.',
+   money:'수입과 지출의 균형을 맞추세요. 무리한 지출은 금물이에요.',
+   advice:'오늘은 반만, 반은 남겨두세요. 그게 오래 가는 방법이에요.',
+   rev:'과하게 몰입했어요. 쉬는 시간을 일정에 넣어두세요.' },
+ { n:'악마', sym:'😈', kw:['집착','유혹','습관'],
+   love:'끌리지만 편하지 않은 관계예요. 이유를 들여다보세요.',
+   career:'성과에 대한 집착이 나를 조여요. 경계를 정하세요.',
+   money:'충동구매가 유혹해요. 결제 전에 24시간을 두세요.',
+   advice:'오늘은 끊고 싶은 습관 하나만 의식해보세요.',
+   rev:'집착에서 벗어날 실마리가 보여요. 그 방향으로 한 걸음.' },
+ { n:'탑', sym:'⚡', kw:['변화','붕괴','깨달음'],
+   love:'숨겨둔 감정이 터질 수 있어요. 감정을 다스려 말하세요.',
+   career:'예정에 없던 변수가 생겨요. 유연하게 대응하면 기회가 돼요.',
+   money:'예상 밖 지출에 대비하세요. 비상금을 확인해두세요.',
+   advice:'오늘 무너진 것은 원래 무너져야 할 것이에요. 다시 세우면 돼요.',
+   rev:'큰 변화를 피하고 있어요. 작은 수선이 더 오래 갑니다.' },
+ { n:'별', sym:'⭐', kw:['희망','치유','소원'],
+   love:'마음이 맑아지는 날이에요. 좋은 인연이 조용히 다가와요.',
+   career:'바라던 방향이 보여요. 오늘 소원을 구체적으로 적어보세요.',
+   money:'회복의 기운이 있어요. 작은 적립이 힘이 됩니다.',
+   advice:'오늘은 소원을 말해보세요. 생각보다 가까이 있어요.',
+   rev:'희망이 흐려졌어요. 아주 작은 기대 하나부터 되살려보세요.' },
+ { n:'달', sym:'🌕', kw:['불안','착각','무의식'],
+   love:'확실하지 않은 마음에 흔들려요. 추측 대신 물어보세요.',
+   career:'정보가 흐려요. 확인 없이 결정하지 마세요.',
+   money:'보이지 않는 지출이 있어요. 내역을 꼭 확인하세요.',
+   advice:'오늘은 밤의 생각을 낮에 다시 검토하세요.',
+   rev:'안개가 걷히고 있어요. 곧 확인할 수 있어요.' },
+ { n:'태양', sym:'☀️', kw:['성취','기쁨','명확'],
+   love:'감정이 환하게 드러나요. 숨기지 않아도 되는 날이에요.',
+   career:'성과가 눈에 보여요. 칭찬받을 일이 생겨요.',
+   money:'들어오는 돈이 좋아요. 다만 들뜬 씀씀이는 조심하세요.',
+   advice:'오늘은 고민보다 웃는 쪽을 고르세요. 잘 풀립니다.',
+   rev:'기쁨이 조금 늦어질 뿐, 결과는 나요. 조급해하지 마세요.' },
+ { n:'심판', sym:'🎺', kw:['깨달음','재시작','응답'],
+   love:'오래된 마음이 다시 떠올라요. 연락해봐도 좋아요.',
+   career:'재도전에 좋은 날이에요. 지난 결과는 참고일 뿐이에요.',
+   money:'미뤄둔 정산을 하기 좋아요. 정리하면 마음이 가벼워져요.',
+   advice:'오늘은 미뤄둔 그 연락, 그 지원, 그 정리를 시작하세요.',
+   rev:'판단이 늦어지고 있어요. 완벽한 때는 오지 않아요.' },
+ { n:'세계', sym:'🌍', kw:['완성','여행','성취'],
+   love:'관계가 한 단계 올라서요. 함께하는 계획을 세워보세요.',
+   career:'오래 준비한 일이 마무리돼요. 다음 스테이지를 그려보세요.',
+   money:'큰 흐름이 마무리되고 새 순환이 시작돼요.',
+   advice:'오늘은 끝낸 일을 스스로 인정해 주세요. 그게 다음 힘이에요.',
+   rev:'마지막 한 조각이 남았어요. 그 하나만 채우면 완성입니다.' }
+];
+
+const POSITIONS = [
+  { key:'love', label:'연애', short:'연애' },
+  { key:'career', label:'커리어', short:'커리어' },
+  { key:'money', label:'재물', short:'재물' }
+];
+
+const tarotState = { deck: [], picked: [], done: false, r: null };
+
+function buildDeck(){
+  const r = rng((Date.now() ^ (Math.random() * 0xffffffff)) >>> 0);
+  const chosen = shuffle(r, TAROT).slice(0, 6);
+  tarotState.r = r;
+  tarotState.deck = chosen.map(function(c){
+    return { card: c, rev: r() < 0.32 };
+  });
+  tarotState.picked = [];
+  tarotState.done = false;
+}
+
+function renderDeck(){
+  const deck = $('#deck');
+  deck.innerHTML = tarotState.deck.map(function(item, i){
+    return '<button class="tcard" type="button" data-i="' + i + '" aria-label="카드 ' + (i + 1) + ' 뒤집기">' +
+      '<span class="tcard-inner">' +
+        '<span class="face face-back"><span class="rune">✦</span><span class="deck-label">TAROT</span></span>' +
+        '<span class="face face-front">' +
+          '<span class="pos-tag" data-pos></span>' +
+          '<span class="sym" aria-hidden="true">' + item.card.sym + '</span>' +
+          '<span class="nm">' + esc(item.card.n) + '</span>' +
+          '<span class="rev-tag" data-rev></span>' +
+        '</span>' +
+      '</span></button>';
+  }).join('');
+  $$('#deck .tcard').forEach(function(btn){
+    btn.addEventListener('click', function(){ pickCard(Number(btn.getAttribute('data-i')), btn); });
+  });
+}
+
+function pickCard(i, btn){
+  if (tarotState.done || btn.classList.contains('flipped')) return;
+  const posIndex = tarotState.picked.length;
+  const item = tarotState.deck[i];
+  const pos = POSITIONS[posIndex];
+  btn.classList.add('flipped');
+  btn.setAttribute('aria-label', pos.label + ' 자리 · ' + item.card.n + (item.rev ? ' 역방향' : ''));
+  const posTag = btn.querySelector('[data-pos]');
+  if (posTag) posTag.textContent = pos.label;
+  const revTag = btn.querySelector('[data-rev]');
+  if (revTag) revTag.textContent = item.rev ? '역방향' : '';
+  tarotState.picked.push({ item: item, pos: pos });
+  $('#tarotStatus').textContent = tarotState.picked.length + ' / 3 선택';
+  if (tarotState.picked.length === 3){
+    tarotState.done = true;
+    $('#btnTarotReset').disabled = false;
+    $('#deckHint').textContent = '세 장이 모두 나왔어요. 아래에서 해석을 확인하세요.';
+    renderReading();
+  } else {
+    $('#deckHint').textContent = (3 - tarotState.picked.length) + '장 더 골라 주세요.';
+  }
+}
+
+function renderReading(){
+  const wrap = $('#tarotReading');
+  const picks = tarotState.picked;
+  let html = '<p class="spread-title">오늘의 리딩</p>';
+  picks.forEach(function(p, idx){
+    const c = p.item.card;
+    const body = c[p.pos.key] + (p.item.rev ? ' ' + c.rev : '');
+    html +=
+      '<div class="read" style="animation-delay:' + (idx * 90) + 'ms">' +
+        '<div class="read-top">' +
+          '<span class="read-pos">' + esc(p.pos.label) + '</span>' +
+          '<span class="read-name">' + c.sym + ' ' + esc(c.n) + '</span>' +
+          '<span class="badge ' + (p.item.rev ? 'rev' : 'up') + '">' + (p.item.rev ? '역방향' : '정방향') + '</span>' +
+        '</div>' +
+        '<p>' + esc(body) + '</p>' +
+        '<div class="kw">' + c.kw.map(function(k){ return '<span class="chip">#' + esc(k) + '</span>'; }).join('') + '</div>' +
+      '</div>';
+  });
+  const upright = picks.filter(function(
+    p){ return !p.item.rev; });
+  const advicePick = upright.length ? upright[0] : picks[0];
+  html +=
+    '<div class="advice-card">' +
+      '<span class="eyebrow">오늘의 조언</span>' +
+      '<p>' + esc(advicePick.item.card.advice) + '</p>' +
+      '<p style="font-size:12.5px;color:#d9c8ef;margin-top:8px">' + advicePick.item.card.sym + ' ' + esc(advicePick.item.card.n) + ' 카드가 건네는 말이에요.</p>' +
+    '</div>';
+  wrap.innerHTML = html;
+  wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function resetTarot(){
+  buildDeck();
+  renderDeck();
+  $('#tarotReading').innerHTML = '';
+  $('#tarotStatus').textContent = '0 / 3 선택';
+  $('#deckHint').textContent = '카드 세 장을 골라 주세요.';
+  $('#btnTarotReset').disabled = true;
+}
+
+function initTarot(){
+  resetTarot();
+  $('#btnTarotReset').addEventListener('click', function(){
+    resetTarot();
+    $('#deck').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+}
+
+/* =========================================================
+   운세
+   ========================================================= */
+const ANIMALS = [
+  { n:'쥐', e:'🐭', t:'재치와 눈치가 빠른' },
+  { n:'소', e:'🐮', t:'묵묵히 해내는' },
+  { n:'호랑이', e:'🐯', t:'용감하고 추진력 있는' },
+  { n:'토끼', e:'🐰', t:'온화하고 감각적인' },
+  { n:'용', e:'🐲', t:'기세 좋고 큰 그림을 보는' },
+  { n:'뱀', e:'🐍', t:'신중하고 통찰력 있는' },
+  { n:'말', e:'🐴', t:'활동적이고 솔직한' },
+  { n:'양', e:'🐑', t:'다정하고 정이 많은' },
+  { n:'원숭이', e:'🐵', t:'영리하고 임기응변에 강한' },
+  { n:'닭', e:'🐔', t:'부지런하고 꼼꼼한' },
+  { n:'개', e:'🐶', t:'의리 있고 믿음직한' },
+  { n:'돼지', e:'🐷', t:'넉넉하고 복을 부르는' }
+];
+
+const SIGNS = [
+  { n:'염소자리', e:'♑', md:1222, range:'12.22 – 1.19', t:'현실적이고 책임감 강한' },
+  { n:'물병자리', e:'♒', md:120,  range:'1.20 – 2.18', t:'독창적이고 자유로운' },
+  { n:'물고기자리', e:'♓', md:219, range:'2.19 – 3.20', t:'감수성 풍부한' },
+  { n:'양자리', e:'♈', md:321,  range:'3.21 – 4.19', t:'추진력 강한' },
+  { n:'황소자리', e:'♉', md:420, range:'4.20 – 5.20', t:'꾸준하고 안정적인' },
+  { n:'쌍둥이자리', e:'♊', md:521, range:'5.21 – 6.21', t:'호기심 많고 재치 있는' },
+  { n:'게자리', e:'♋', md:622,   range:'6.22 – 7.22', t:'다정하고 보살피는' },
+  { n:'사자자리', e:'♌', md:723, range:'7.23 – 8.22', t:'당당하고 따뜻한' },
+  { n:'처녀자리', e:'♍', md:823, range:'8.23 – 9.22', t:'섬세하고 분석적인' },
+  { n:'천칭자리', e:'♎', md:923, range:'9.23 – 10.22', t:'균형과 조화를 아는' },
+  { n:'전갈자리', e:'♏', md:1023, range:'10.23 – 11.22', t:'집중력 있고 깊이 있는' },
+  { n:'사수자리', e:'♐', md:1123, range:'11.23 – 12.21', t:'낙천적이고 모험을 즐기는' }
+];
+
+const LUCK = {
+  colors:['라벤더','딥퍼플','코랄','민트','아이보리','네이비','버건디','샴페인 골드','스카이블루','올리브'],
+  times:['오전 7–9시','오전 10–12시','낮 12–2시','오후 3–5시','오후 6–8시','밤 9–11시'],
+  places:['창가 자리','조용한 카페','공원 산책로','동네 서점','햇살 드는 방','지하철 맨 앞칸'],
+  items:['은색 반지','손수건','보라색 펜','작은 노트','향초','이어폰'],
+  foods:['따뜻한 라떼','매콤한 떡볶이','포도 한 송이','연어 덮밥','녹차','크루아상'],
+  keys:['정리','확장','집중','회복','연결','시작','마무리','관찰','속도','균형']
+};
+
+function animalOf(year){ return ANIMALS[((year - 1900) % 12 + 12) % 12]; }
+function signOf(m, d){
+  const md = m * 100 + d;
+  if (md >= 1222 || md <= 119) return SIGNS[0];
+  let found = SIGNS[1];
+  for (let i = 1; i < SIGNS.length; i++){ if (md >= SIGNS[i].md) found = SIGNS[i]; }
+  return found;
+}
+function fortuneAdvice(score){
+  if (score >= 86) return '흐름이 아주 좋은 날이에요. 미뤄둔 그 일을 오늘 시작하면 유난히 잘 풀려요.';
+  if (score >= 76) return '기분 좋게 흘러가는 날이에요. 욕심을 조금만 덜면 체감이 더 좋아져요.';
+  if (score >= 66) return '무난하게 잘 흐르는 날이에요. 속도보다 방향을 한 번 점검해 보세요.';
+  return '조금 느린 날이에요. 무리하지 말고 작은 것 하나만 확실히 해두면 좋아요.';
+}
+
+function renderFateEmpty(){
+  $('#fateResult').innerHTML =
+    '<div class="card"><div class="empty">생년월일을 입력하면 오늘의 띠·별자리 운세와<br>행운 아이템을 바로 볼 수 있어요.</div></div>';
+}
+
+function renderFate(y, m, d){
+  const animal = animalOf(y);
+  const sign = signOf(m, d);
+  const today = new Date();
+  const r = rng(hash('fortune|' + y + '-' + pad(m) + '-' + pad(d) + '|' + dateKey(today)));
+  const total = 56 + Math.floor(r() * 44);
+  const money = 55 + Math.floor(r() * 45);
+  const work = 55 + Math.floor(r() * 45);
+  const love = 55 + Math.floor(r() * 45);
+  const keyword = pick(r, LUCK.keys);
+
+  const dials = [
+    { label:'총운', v: total },
+    { label:'재물운', v: money },
+    { label:'일운', v: work },
+    { label:'애정운', v: love }
+  ].map(function(x){
+    return '<div class="dial-wrap">' +
+      '<div class="dial" style="--v:' + x.v + '"><span>' + x.v + '</span></div>' +
+      '<div class="dial-label">' + x.label + '</div></div>';
+  }).join('');
+
+  const lucky = [
+    { ic:'🎨', k:'행운의 색', v: pick(r, LUCK.colors) },
+    { ic:'🔢', k:'행운의 숫자', v: String(1 + Math.floor(r() * 9)) },
+    { ic:'⏰', k:'행운의 시간', v: pick(r, LUCK.times) },
+    { ic:'📍', k:'행운의 장소', v: pick(r, LUCK.places) },
+    { ic:'🎁', k:'행운 아이템', v: pick(r, LUCK.items) },
+    { ic:'🍽️', k:'행운의 음식', v: pick(r, LUCK.foods) }
+  ].map(function(x){
+    return '<div class="lucky"><span class="ic" aria-hidden="true">' + x.ic + '</span>' +
+      '<span><span class="k">' + x.k + '</span><div class="v">' + esc(x.v) + '</div></span></div>';
+  }).join('');
+
+  const dstr = (today.getMonth() + 1) + '월 ' + today.getDate() + '일 ' + WEEK[today.getDay()] + '요일';
+
+  $('#fateResult').innerHTML =
+    '<div class="card" style="margin-top:13px">' +
+      '<span class="eyebrow">' + dstr + ' 기준</span>' +
+      '<h2 style="margin-bottom:10px">' + animal.e + ' ' + animal.n + '띠 · ' + sign.n + '</h2>' +
+      '<div class="id-row">' +
+        '<span class="id-badge">' + animal.e + ' <b>' + (y) + '년생</b> ' + animal.n + '띠</span>' +
+        '<span class="id-badge">' + sign.e + ' <b>' + sign.n + '</b> (' + sign.range + ')</span>' +
+      '</div>' +
+      '<div class="dial-grid">' + dials + '</div>' +
+      '<div class="fortune-line">' + animal.t + ' ' + animal.n + '띠, ' + sign.t + ' ' + sign.n + '의 기운이 오늘은 <b>' + keyword + '</b> 쪽으로 열려 있어요. ' + fortuneAdvice(total) + '</div>' +
+      '<h3 style="margin:22px 0 0">오늘의 행운</h3>' +
+      '<div class="lucky-grid">' + lucky + '</div>' +
+      '<p class="form-note" style="margin-top:14px">입력한 생년월일은 이 화면 안에서만 쓰이고 저장되지 않아요.</p>' +
+    '</div>';
+}
+
+function initFate(){
+  renderFateEmpty();
+  const input = $('#birthInput');
+  const max = new Date();
+  input.max = dateKey(max);
+  input.min = '1900-01-01';
+  $('#fateForm').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    const err = $('#fateError');
+    const v = input.value;
+    if (!v){ err.textContent = '생년월일을 선택해 주세요.'; input.focus(); return; }
+    const parts = v.split('-').map(Number);
+    const y = parts[0], m = parts[1], d = parts[2];
+    const dt = new Date(y, m - 1, d);
+    if (!y || !m || !d || dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d){
+      err.textContent = '올바른 날짜를 선택해 주세요.'; return;
+    }
+    if (y < 1900){ err.textContent = '1900년 이후 날짜로 선택해 주세요.'; return; }
+    if (dt > new Date()){ err.textContent = '오늘 이전 날짜로 선택해 주세요.'; return; }
+    err.textContent = '';
+    renderFate(y, m, d);
+    $('#fateResult').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+}
+
+/* =========================================================
+   내 자동화
+   ========================================================= */
+const AUTOMATIONS = [
+  { ic:'📰', title:'매일 아침 관심 뉴스 요약', sub:'AI·IT, 패션·이커머스, 경제·주식', time:'08:00', cycle:'매일' },
+  { ic:'🎬', title:'유튜브 쇼츠 업로드', sub:'주제 선정부터 업로드까지', time:'10:00', cycle:'매일' },
+  { ic:'💰', title:'혜택·출석·이벤트 챙기기', sub:'출석 체크, 이벤트, 쿠폰 확인', time:'10:30', cycle:'매일' },
+  { ic:'💼', title:'백엔드 채용 공고 확인', sub:'새로 올라온 공고 정리', time:'18:30', cycle:'매일' },
+  { ic:'🏠', title:'합정·건대 월세 매물 알림', sub:'월세 70만 원 이하 새 매물', time:'19:00', cycle:'매일' },
+  { ic:'🍀', title:'로또 5천 원 구매', sub:'한 주 한 번, 잊지 않게', time:'14:00', cycle:'매주 목' },
+  { ic:'🎯', title:'로또 당첨 확인', sub:'당첨 번호와 결과 정리', time:'21:15', cycle:'매주 토' }
+];
+
+const ONCE = [
+  { ic:'📞', title:'GS25 기프티콘 기간 연장 전화', sub:'사용 기한 연장 요청', time:'09:35', cycle:'11/30 월' },
+  { ic:'📱', title:'SKT 요금제 변경 안내', sub:'바꿀 요금제 확인', time:'10:00', cycle:'12/05 토' },
+  { ic:'🎫', title:'리센느 첫 단독 콘서트 티켓팅', sub:'12/10(목) · 12/11(금) 두 번 알림', time:'19:30', cycle:'12/10 목' }
+];
+
+function autoCard(a, once){
+  return '<div class="auto' + (once ? ' is-once' : '') + '">' +
+    '<div class="auto-ic" aria-hidden="true">' + a.ic + '</div>' +
+    '<div class="auto-main"><p class="auto-title">' + esc(a.title) + '</p>' +
+      '<p class="auto-sub">' + esc(a.sub) + '</p></div>' +
+    '<div class="auto-time">' + esc(a.time) + '<small>' + esc(a.cycle) + '</small></div>' +
+  '</div>';
+}
+
+function initAuto(){
+  $('#autoDaily').innerHTML = AUTOMATIONS.map(function(a){ return autoCard(a, false); }).join('');
+  $('#autoOnce').innerHTML = ONCE.map(function(a){ return autoCard(a, true); }).join('');
+}
+
+/* =========================================================
+   시작
+   ========================================================= */
+function boot(){
+  paintToday();
+  initTabs();
+  initTest();
+  initTarot();
+  initFate();
+  initAuto();
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+else boot();
+})();
+</script>
+</body>
+</html>
