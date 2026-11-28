@@ -626,7 +626,13 @@ function copyFallback(text){
 }
 async function shareText(title, text){
   if (navigator.share){
-    try { await navigator.share({ title: title, text: text }); return; } catch(e){ if (e && e.name === 'AbortError') return; }
+    try {
+      await Promise.race([
+        navigator.share({ title: title, text: text }),
+        new Promise(function(_, reject){ setTimeout(function(){ reject(new Error('share-timeout')); }, 2500); })
+      ]);
+      return;
+    } catch(e){ if (e && e.name === 'AbortError') return; }
   }
   try {
     if (navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(text); toast('결과를 복사했어요. 붙여넣기만 하면 돼요.'); return; }
