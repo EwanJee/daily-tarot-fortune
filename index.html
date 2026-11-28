@@ -150,13 +150,10 @@
   }
   .picker-label span{font-weight:700;letter-spacing:.02em;text-transform:none;color:#8d84a8;font-size:11px}
   .test-picker{
-    display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px;
-    scrollbar-width:none;-webkit-overflow-scrolling:touch;
-    scroll-snap-type:x proximity;
+    display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 2px;margin:0;
   }
-  .test-picker::-webkit-scrollbar{display:none}
   .test-pick{
-    flex:0 0 auto;scroll-snap-align:start;
+    flex:0 0 auto;
     appearance:none;cursor:pointer;font-family:inherit;
     font-size:12.8px;font-weight:750;letter-spacing:-.02em;
     color:#d6ccef;background:rgba(255,255,255,.04);
