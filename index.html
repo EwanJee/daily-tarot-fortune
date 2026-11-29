@@ -672,10 +672,10 @@ async function shareText(title, text){
    오늘의 콘텐츠 (매일 아침 갱신되는 부분)
    ========================================================= */
 const DAILY = {
-  '2026-11-29': {
-    line: '11월의 마지막 일요일. 오늘은 채우기보다 비우는 쪽이 잘 맞아요.',
-    test: 'stress',
-    fate: '오늘은 새 결정을 미루고 몸을 먼저 쉬게 해보세요. 내일의 판단이 더 맑아집니다.'
+  '2026-11-30': {
+    line: '11월의 마지막 월요일. 오늘은 채우기보다 순서를 정하는 쪽이 잘 맞아요.',
+    test: 'work',
+    fate: '오늘은 이번 주 할 일을 세 개만 골라 순서를 정해보세요. 나머지는 그 뒤에 붙으면 됩니다.'
   }
 };
 
@@ -707,28 +707,25 @@ function dailyInfo(){
 }
 
 const NEWS = {
-  label: '11월 29일 일요일',
+  label: '11월 30일 월요일',
   groups: [
     { icon: '🤖', cat: 'AI · IT', items: [
-      { t: "Anthropic, 'Skills over MCP' 공개 베타",
-        d: 'MCP 서버가 도구뿐 아니라 표준 작업 지침(SKILL.md)까지 함께 배포',
-        links: [['기사', 'https://www.tech-momentum.com/article/anthropic-skills-over-mcp-public-beta-claude']] },
-      { t: "크래프톤, 30B MoE LLM '라온-1 미니' 공개",
-        d: '추론 시 4B 파라미터만 활성화하는 아파치 2.0 오픈소스 모델',
-        links: [['기사', 'https://www.osen.co.kr/article/G1112915190']] }
+      { t: "AWS 리인벤트 2026 개막…화두는 'AI 에이전트'",
+        d: '에이전트 실전 도입과 보안 해법 집중 조명, 내년 말까지 컴퓨팅 용량 2배 확대 계획도',
+        links: [['기사', 'https://www.yna.co.kr/view/AKR20261129009300017']] },
+      { t: "텐센트 클라우드, AI 에이전트용 오픈소스 '큐브샌드박스' 공개",
+        d: '콜드스타트 60ms 미만 · 인스턴스당 메모리 5MB 미만, E2B SDK와 호환',
+        links: [['GitHub', 'https://github.com/TencentCloud/CubeSandbox']] }
     ] },
     { icon: '🛍️', cat: '패션 · 이커머스', items: [
-      { t: '무신사 3분기 영업이익 67% 증가',
-        d: '연결 매출 4,058억 원(+34.2%), 영업이익 196억 원',
-        links: [['기사', 'https://www.jabon.co.kr/news/articleView.html?idxno=9313']] },
-      { t: '무신사 스탠다드 서울숲 랜드마크 스토어 오픈',
-        d: '800평 규모 전 라인업 매장, 당일 배송 서비스 첫 도입',
-        links: [['기사', 'https://www.sedaily.com/article/20119983']] }
+      { t: "무신사, '솔드아웃' 연말 종료하고 '무신사 유즈드'로 일원화",
+        d: '29CM는 독립 플랫폼 유지 · 3분기 연결 매출 4,058억 원(+34.2%), RCPS 전부 보통주 전환',
+        links: [['기사', 'https://www.kukinews.com/article/view/kuk202611270160']] }
     ] },
     { icon: '📈', cat: '경제 · 주식', items: [
-      { t: '한미 증시 동반 반등',
-        d: '코스피 4,915.68(+4.34%) · 코스닥 708.99(+8.13%) · 나스닥 24,129.50(+2.31%)',
-        links: [['기사', 'https://www.hankyung.com/article/202611275312i']] }
+      { t: "금융위, 30일 '시장안정 긴급점검회의'…증안펀드 20조 확대 논의",
+        d: '5대 금융지주 약정액 2배 검토 · 필라델피아 반도체지수 +4.69% 급등',
+        links: [['기사', 'https://www.sedaily.com/article/20120243'], ['시황', 'https://www.mk.co.kr/news/stock/12220603']] }
     ] }
   ]
 };
