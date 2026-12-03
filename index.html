@@ -572,6 +572,7 @@
         <div class="stat-row">
           <span class="chip">🔄 정기 루틴 4개</span>
           <span class="chip">✅ 모두 정상 가동 중</span>
+          <span class="chip" id="autoAsOf"></span>
         </div>
       </div>
 
@@ -672,6 +673,11 @@ async function shareText(title, text){
    오늘의 콘텐츠 (매일 아침 갱신되는 부분)
    ========================================================= */
 const DAILY = {
+  '2026-12-04': {
+    line: '12월의 첫 금요일. 한 주를 마무리하고 주말의 속도를 정하기 좋은 날이에요. 이번 주에 쌓인 피로를 먼저 확인해 보세요.',
+    test: 'burnout',
+    fate: '오늘은 새로 벌이기보다 마무리에 힘을 쓰는 쪽이 잘 맞아요. 미뤄둔 정리 하나를 끝내면 주말이 한결 가벼워져요.'
+  },
   '2026-12-03': {
     line: '12월의 첫 목요일. 이번 주에 벌인 일을 한 번 정리하고, 남은 이틀의 속도를 정하기 좋은 날이에요. 가벼운 테스트로 지금 마음을 먼저 짚어보세요.',
     test: 'stress',
@@ -722,28 +728,27 @@ function dailyInfo(){
 }
 
 const NEWS = {
-  label: '12월 3일 목요일',
+  label: '12월 4일 금요일',
   groups: [
     { icon: '🤖', cat: 'AI · IT', items: [
-      { t: "AWS·앤트로픽, 기업 자체 데이터센터에서 '클로드' 구동 지원",
-        d: "리인벤트 2026에서 'AI 팩토리' 발표 · 프롬프트부터 응답까지 고객 보안 영역 내부 처리, 데이터는 학습에 미사용 · 베드록 '클로드 매니지드 에이전트' 프리뷰",
-        links: [['기사', 'https://www.yna.co.kr/view/AKR20261203003900017']] },
-      { t: "구글, 실시간 음성 'Gemini 4 Live'·통역 'Live Translate' 공개",
-        d: '첫 음성 응답 지연 1.18초→0.39초 · 70개 이상 언어 통역 시작 대기 2초 미만 · 12월 10일 출시 지능형 안경에 탑재, 초기 출시국에 한국 포함',
-        links: [['공식', 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/']] }
+      { t: 'AWS 리인벤트, 클로드 코드·코워크를 기업 데이터센터에서 직접 구동',
+        d: "'AI 팩토리'와 베드록으로 클로드 오퍼스·소네트·페이블까지 사내 실행 · AWS 운영자도 데이터를 볼 수 없는 '제로 오퍼레이터 액세스' 적용 · 쓰는 화면은 그대로, 연산만 회사 안으로",
+        links: [['기사', 'https://www.econovill.com/news/articleView.html?idxno=759552']] }
+    ] },
+    { icon: '🔐', cat: 'AI · 보안', items: [
+      { t: "오픈AI 'GPT-6.2 아스트라', 5개월짜리 모의 해킹 시험을 5시간 만에 통과",
+        d: '전문가들이 5개월간 설계한 시험을 약 5시간 18분에 통과 · 미 NSA는 AI발 암호 해독 위협을 경고하며 양자내성암호(PQC) 전환 권고',
+        links: [['브리프', 'https://www.rezyeconomics.com/briefs/2026/12/04/ai/']] }
     ] },
     { icon: '🛍️', cat: '패션 · 이커머스', items: [
-      { t: '무신사, PB 매출 비중 32% 육박…재고 늘며 현금 순유출',
-        d: '3분기 누적 매출 1조2,275억원(+26.2%)·영업이익률 5.9% · PB 매출 3,914억원(+38.2%) · 재고자산 5,441억원(+51.2%)',
-        links: [['기사', 'https://www.news1.kr/industry/distribution/6372457']] },
-      { t: '홈플러스 전면 휴업인데…대형마트 규제 완화법 10개월째 표류',
-        d: '유통산업발전법 개정안 5건 국회 계류 · 10월 대형마트 4사 매출 14.1% 감소, 오프라인 비중 40% 아래로',
-        links: [['기사', 'https://www.mt.co.kr/living/2026/12/03/2026120215235191646']] }
+      { t: "패션·이커머스, 오픈AI '닷츠' AI 쇼핑 연동 확산…쿠팡·네이버는 외부 AI 차단",
+        d: "국내 8개사는 오픈AI 에이전트 '닷츠'와 손잡고 AI 쇼핑 채널을 열었고, 쿠팡(4일부터)·네이버(2일부터)는 미승인 AI 에이전트의 접속·로그인을 차단",
+        links: [['기사', 'https://www.ajunews.com/view/20261203140350636']] }
     ] },
     { icon: '📈', cat: '경제 · 주식', items: [
-      { t: '뉴욕증시 혼조…엔비디아 3%↓에 나스닥 하락, 다우는 7거래일 연속 상승',
-        d: '다우 +0.63%(51,257.32) · S&P500 -0.04% · 나스닥 -0.45% · 필라델피아 반도체 -2.59% · 원·엔 환율 19년 만의 최저치',
-        links: [['시황', 'https://www.yna.co.kr/view/AKR20261203010251072']] }
+      { t: '뉴욕증시 혼조…비트코인 14% 급락, AMD·마이크론은 반등',
+        d: '나스닥 +0.34% · 다우 -0.20% · 비트코인 한때 5만 730달러(2년여 만의 최저) · AMD +7.1%·마이크론 +5.8%, 엔비디아 -0.8% · 원·달러 1,321.3원(3일 종가)',
+        links: [['시황', 'https://www.yna.co.kr/view/AKR20261204009351072']] }
     ] }
   ]
 };
@@ -764,6 +769,8 @@ function paintDaily(){
   if (fateLine && info.fate){ fateLine.hidden = false; fateLine.textContent = info.fate; }
   const briefDate = $('#briefDate');
   if (briefDate) briefDate.textContent = NEWS.label;
+  const autoAsOf = $('#autoAsOf');
+  if (autoAsOf) autoAsOf.textContent = NEWS.label + ' 기준';
 }
 
 function renderBrief(){
