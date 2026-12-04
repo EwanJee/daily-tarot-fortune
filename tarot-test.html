@@ -290,7 +290,7 @@
   .theme-tag{display:block;font-size:11.5px;color:#a79dc4;margin-top:3px;line-height:1.4}
   .theme-go{color:#c4b5fd;font-size:15px;font-weight:700}
 
-  .slots{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:14px}
+  .slots{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:14px;perspective:600px}
   .slot{
     position:relative;aspect-ratio:2/3.15;border-radius:10px;
     border:1px dashed rgba(167,139,250,.32);background:rgba(255,255,255,.02);
@@ -302,7 +302,8 @@
     font-size:9px;font-weight:800;color:#fff;line-height:1;
     padding:2px 4px;border-radius:5px;background:rgba(168,85,247,.72);
   }
-  .slot .slot-ph{font-size:9px;line-height:1.35;color:#8f85ab;letter-spacing:-.02em;padding:0 1px}
+  .slot .slot-ph{font-size:9px;line-height:1.35;color:#8f85ab;letter-spacing:-.02em;padding:0 1px;pointer-events:none}
+  .slot img,.slot .slot-n,.slot .slot-name,.slot .slot-rev{pointer-events:none}
   .slot.filled{border-style:solid;border-color:rgba(240,171,252,.42);background:#1a1030;cursor:pointer}
   .slot.filled .slot-ph{display:none}
   .slot .slot-img{width:100%;height:100%;object-fit:cover;border-radius:7px;display:block}
@@ -315,7 +316,7 @@
   }
   .slot .slot-rev{position:absolute;top:3px;right:3px;z-index:2;font-size:8px;font-weight:800;color:#fca5a5}
   .slot.is-in{animation:slotIn .42s cubic-bezier(.2,.9,.3,1) both}
-  @keyframes slotIn{from{transform:translateY(-8px) scale(.9);opacity:.3}to{transform:none;opacity:1}}
+  @keyframes slotIn{from{transform:rotateY(-78deg) scale(.94);opacity:.35}to{transform:none;opacity:1}}
 
   .fan-wrap{position:relative;margin-top:12px;border-radius:16px;overflow:hidden;
     background:linear-gradient(180deg,rgba(124,58,237,.14),rgba(10,6,20,.55));
@@ -326,7 +327,7 @@
   .fan-scroll::-webkit-scrollbar-track{background:rgba(255,255,255,.05)}
   .fan{display:flex;width:max-content;padding:0 16px}
   .fan-card{
-    position:relative;flex:0 0 auto;width:72px;height:108px;margin-left:-42px;
+    position:relative;flex:0 0 auto;width:72px;height:108px;margin-left:-51px;
     background:none;border:0;padding:0;cursor:pointer;
     transform:translateY(var(--ty,0px));
     transition:transform .18s cubic-bezier(.2,.9,.3,1), opacity .25s ease;
@@ -334,7 +335,7 @@
   }
   .fan-card:first-child{margin-left:0}
   .fan-card .fc-inner{
-    position:absolute;inset:0;border-radius:8px;overflow:hidden;
+    position:absolute;inset:0;border-radius:8px;overflow:hidden;pointer-events:none;
     transform:rotate(var(--rot,0deg));
     background:
       repeating-linear-gradient(45deg, rgba(255,255,255,.05) 0 1.5px, transparent 1.5px 6px),
@@ -354,7 +355,7 @@
   .fan-card.lift .fc-inner{border-color:rgba(240,171,252,.85)}
   .fan-card.used{opacity:.16;pointer-events:none;transform:translateY(8px) scale(.94)}
   @media(min-width:720px){
-    .fan-card{width:96px;height:144px;margin-left:-58px}
+    .fan-card{width:96px;height:144px;margin-left:-66px}
     .fan-card .fc-inner::after{font-size:19px}
   }
   .fan-hint{font-size:11px;color:#9187ad;text-align:center;margin:0;padding:0 10px 10px;line-height:1.5}
@@ -631,7 +632,7 @@
 
     <!-- ================= 타로 ================= -->
     <section class="panel" id="panel-tarot" role="tabpanel" aria-labelledby="tab-tarot" hidden>
-      <div class="card glow">
+      <div class="card glow" id="tarotHero">
         <span class="eyebrow">오늘의 타로 · 유니버설 웨이트 78장</span>
         <h2>무엇을 물어볼까요</h2>
         <p class="lede">주제를 고르면 78장이 탁자 위에 펼쳐집니다. 마음이 가는 카드 다섯 장을 순서대로 골라 주세요. 자리마다 그 주제에 맞는 질문이 담겨 있어요.</p>
@@ -1601,6 +1602,8 @@ function chooseTheme(i){
   TSTATE.ti = i;
   $('#themeStep').hidden = true;
   $('#tarotStage').hidden = false;
+  const hero = $('#tarotHero');
+  if (hero) hero.hidden = true;
   $('#stageEyebrow').textContent = t.name + ' · 5장 스프레드';
   $('#stageTitle').textContent = t.tag;
   $('#stageLede').textContent = t.lede;
@@ -1618,6 +1621,8 @@ function backToThemes(){
   TSTATE.picks = [];
   $('#tarotStage').hidden = true;
   $('#themeStep').hidden = false;
+  const hero = $('#tarotHero');
+  if (hero) hero.hidden = false;
   $('#tarotReading').innerHTML = '';
   $('#themeStep').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -1644,7 +1649,7 @@ function renderFan(){
   const n = TSTATE.deal.length;
   const mid = (n - 1) / 2;
   fan.innerHTML = TSTATE.deal.map(function(d, i){
-    const rot = ((i - mid) / mid) * 7.5 + (((i * 37) % 9) - 4) * 0.24;
+    const rot = ((i - mid) / mid) * 6 + (((i * 37) % 9) - 4) * 0.24;
     const ty = Math.abs(rot) * 0.55;
     return '<button class="fan-card" type="button" data-i="' + i + '" ' +
       'style="--rot:' + rot.toFixed(2) + 'deg;--ty:' + ty.toFixed(1) + 'px" ' +
@@ -1762,10 +1767,10 @@ function cardBlock(p, t, idx){
   const c = p.card;
   const sp = t.pos[idx];
   const core = p.rev ? c.rv : c.up;
-  const frame = p.rev ? sp.sr : sp.su;
+  const frame = p.rev ? sp.sr.replace(/^다만 /, '') : sp.su;
   const lead = p.rev
-    ? '역방향으로 놓인 이 자리에서 걸리는 것은 ' + c.rr + '입니다. '
-    : '';
+    ? '이 카드의 본래 결은 “' + c.d[t.key] + '”입니다. 역방향으로 놓여 그 흐름이 지금은 바깥으로 나가지 못하고 안에서 꺾였습니다. 이 자리에서 걸리는 것은 ' + c.rr + '입니다.'
+    : c.d[t.key];
   const kw = (p.rev ? c.rk : c.kw) || [];
   const astro = astroBadge(c);
   return '<article class="tr-card" style="animation-delay:' + (idx * 70) + 'ms">' +
@@ -1796,7 +1801,7 @@ function cardBlock(p, t, idx){
         '</div>' +
         '<p class="tr-sym">그림 — ' + esc(c.sym) + '</p>' +
         '<p class="tr-core">' + esc(core) + '</p>' +
-        '<div class="tr-read"><p>' + esc(lead + c.d[t.key]) + '</p><p>' + esc(frame) + '</p></div>' +
+        '<div class="tr-read"><p>' + esc(lead) + '</p><p>' + esc(frame) + '</p></div>' +
         '<div class="tr-kw">' + kw.map(function(k){ return '<span class="chip' + (p.rev ? ' rev' : '') + '">#' + esc(k) + '</span>'; }).join('') + '</div>' +
       '</div>' +
     '</div>' +
@@ -1848,14 +1853,18 @@ function masterBlock(t, picks){
     '</div>' +
     '<p class="note">' + esc(ELEMENT_DOM[t.key][dom]) + '</p>' +
     (missing.length ? '<p class="note">' + esc(missing.slice(0, 2).map(function(k){ return ELEMENT_MISSING[k]; }).join(' ')) + '</p>' : '') +
-    '<p class="note">' + esc(tierText(MAJOR_TIER, majors)) + ' ' + esc(tierText(REV_TIER, revs)) + '</p>' +
+    '<p class="note">' + esc(tierText(MAJOR_TIER, majors)) + '</p>' +
+    '<p class="note">' + esc(tierText(REV_TIER, revs)) + '</p>' +
     '<div class="verdict">' +
       '<span class="eyebrow">' + esc(t.name) + '의 결론</span>' +
-      '<p><b>' + esc(outcome.card.ko) + ' (' + (outcome.rev ? '역방향' : '정방향') + ')</b> — ' + esc(outcome.card.d[t.key]) + '</p>' +
+      '<p><b>' + esc(outcome.card.ko) + ' (' + (outcome.rev ? '역방향' : '정방향') + ')</b> — ' +
+        (outcome.rev
+          ? esc('이 자리의 기운이 안으로 꺾여 있습니다. ' + outcome.card.d[t.key] + ' 다만 지금은 ' + outcome.card.rr + '이 걸림돌로 남아 있습니다.')
+          : esc(outcome.card.d[t.key])) + '</p>' +
       '<p>' + esc(t.close) + '</p>' +
     '</div>' +
     '<ul class="adv-list">' +
-      '<li><span class="dot">1</span><span><b>먼저 할 일</b> — ' + esc(strategy.card.ko) + '가 전략 자리에서 말한 것: ' + esc(strategy.card.d[t.key]) + '</span></li>' +
+      '<li><span class="dot">1</span><span><b>먼저 할 일</b> — 전략 자리 ' + esc(strategy.card.ko) + '의 조언: ' + esc(strategy.card.d[t.key]) + '</span></li>' +
       '<li><span class="dot">2</span><span><b>이번 주 실천</b> — ' + esc(act) + '</span></li>' +
       '<li><span class="dot">3</span><span><b>피할 것</b> — ' + esc(avoid) + '</span></li>' +
       '<li><span class="dot">4</span><span><b>지금 필요한 태도</b> — ' + esc(EL_ACTION[dom]) + '</span></li>' +
