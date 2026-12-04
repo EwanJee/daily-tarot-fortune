@@ -361,6 +361,7 @@
   .fan-hint{font-size:11px;color:#9187ad;text-align:center;margin:0;padding:0 10px 10px;line-height:1.5}
   .deck-hint{font-size:12.5px;color:var(--muted);text-align:center;margin:13px 0 0}
 
+  #tarotStage,#tarotReading,#themeStep,.tr-card,.master{scroll-margin-top:88px}
   .tr-card{
     margin-top:14px;padding:15px 16px;border-radius:18px;
     background:rgba(255,255,255,.032);border:1px solid var(--stroke-soft);
@@ -397,7 +398,7 @@
   .tr-name span{font-size:11px;font-weight:600;color:#a79dc4;letter-spacing:0;display:block;margin-top:2px}
   .tr-badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
   .tr-badges .bd{
-    font-size:10px;font-weight:750;padding:3px 7px;border-radius:6px;letter-spacing:-.01em;
+    white-space:nowrap;font-size:10px;font-weight:750;padding:3px 7px;border-radius:6px;letter-spacing:-.01em;
     background:rgba(255,255,255,.06);border:1px solid var(--stroke-soft);color:#d6cdf0;
   }
   .tr-badges .bd.up{background:rgba(52,211,153,.14);border-color:rgba(52,211,153,.3);color:#6ee7b7}
@@ -1768,8 +1769,9 @@ function cardBlock(p, t, idx){
   const sp = t.pos[idx];
   const core = p.rev ? c.rv : c.up;
   const frame = p.rev ? sp.sr.replace(/^다만 /, '') : sp.su;
+  const firstLine = c.d[t.key].split('. ')[0];
   const lead = p.rev
-    ? '이 카드의 본래 결은 “' + c.d[t.key] + '”입니다. 역방향으로 놓여 그 흐름이 지금은 바깥으로 나가지 못하고 안에서 꺾였습니다. 이 자리에서 걸리는 것은 ' + c.rr + '입니다.'
+    ? '이 카드의 본래 결은 “' + firstLine + '”입니다. 역방향으로 놓여 그 흐름이 지금은 바깥으로 나가지 못하고 안에서 꺾였습니다. 이 자리에서 걸리는 것은 ' + c.rr + '입니다.'
     : c.d[t.key];
   const kw = (p.rev ? c.rk : c.kw) || [];
   const astro = astroBadge(c);
@@ -1859,7 +1861,7 @@ function masterBlock(t, picks){
       '<span class="eyebrow">' + esc(t.name) + '의 결론</span>' +
       '<p><b>' + esc(outcome.card.ko) + ' (' + (outcome.rev ? '역방향' : '정방향') + ')</b> — ' +
         (outcome.rev
-          ? esc('이 자리의 기운이 안으로 꺾여 있습니다. ' + outcome.card.d[t.key] + ' 다만 지금은 ' + outcome.card.rr + '이 걸림돌로 남아 있습니다.')
+          ? esc('이 자리의 기운이 안으로 꺾여, ' + outcome.card.rr + '이 걸림돌로 남아 있습니다. 본래의 결은 “' + outcome.card.d[t.key].split('. ')[0] + '”이니, 그 방향으로 돌아가는 것이 지금의 답입니다.')
           : esc(outcome.card.d[t.key])) + '</p>' +
       '<p>' + esc(t.close) + '</p>' +
     '</div>' +
