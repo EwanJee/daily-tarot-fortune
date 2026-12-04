@@ -1771,7 +1771,7 @@ function cardBlock(p, t, idx){
   const frame = p.rev ? sp.sr.replace(/^다만 /, '') : sp.su;
   const firstLine = c.d[t.key].split('. ')[0];
   const lead = p.rev
-    ? '이 카드의 본래 결은 “' + firstLine + '”입니다. 역방향으로 놓여 그 흐름이 지금은 바깥으로 나가지 못하고 안에서 꺾였습니다. 이 자리에서 걸리는 것은 ' + c.rr + '입니다.'
+    ? '이 카드가 본래 가리키는 결은 “' + firstLine + '”. 다만 역방향으로 놓여 그 흐름이 지금은 바깥으로 나가지 못하고 안에서 꺾였습니다. 이 자리에서 걸리는 것은 ' + c.rr + '입니다.'
     : c.d[t.key];
   const kw = (p.rev ? c.rk : c.kw) || [];
   const astro = astroBadge(c);
@@ -1854,14 +1854,14 @@ function masterBlock(t, picks){
       '<span class="chip">중심 원소 ' + (ELEMENTS[dom] ? ELEMENTS[dom].ko : dom) + '</span>' +
     '</div>' +
     '<p class="note">' + esc(ELEMENT_DOM[t.key][dom]) + '</p>' +
-    (missing.length ? '<p class="note">' + esc(missing.slice(0, 2).map(function(k){ return ELEMENT_MISSING[k]; }).join(' ')) + '</p>' : '') +
+    (missing.length ? '<p class="note">' + esc(missing.slice(0, 2).map(function(k, i){ var t = ELEMENT_MISSING[k]; return i > 0 ? t.replace(/^다만 /, '') : t; }).join(' ')) + '</p>' : '') +
     '<p class="note">' + esc(tierText(MAJOR_TIER, majors)) + '</p>' +
     '<p class="note">' + esc(tierText(REV_TIER, revs)) + '</p>' +
     '<div class="verdict">' +
       '<span class="eyebrow">' + esc(t.name) + '의 결론</span>' +
       '<p><b>' + esc(outcome.card.ko) + ' (' + (outcome.rev ? '역방향' : '정방향') + ')</b> — ' +
         (outcome.rev
-          ? esc('이 자리의 기운이 안으로 꺾여, ' + outcome.card.rr + '이 걸림돌로 남아 있습니다. 본래의 결은 “' + outcome.card.d[t.key].split('. ')[0] + '”이니, 그 방향으로 돌아가는 것이 지금의 답입니다.')
+          ? esc('이 자리의 기운이 안으로 꺾여, ' + outcome.card.rr + '이 걸림돌로 남아 있습니다. 본래의 결은 “' + outcome.card.d[t.key].split('. ')[0] + '” — 그 방향으로 돌아가는 것이 지금의 답입니다.')
           : esc(outcome.card.d[t.key])) + '</p>' +
       '<p>' + esc(t.close) + '</p>' +
     '</div>' +
